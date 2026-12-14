@@ -1,0 +1,4886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#073b72">
+    <meta name="application-name" content="Viajando con Veracruz">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Veracruz">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icono-app-192.png">
+    <title>Viajando con Veracruz | Versión para teléfono</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .menu-movil {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .pagina-movil {
+                width: 100%;
+                min-width: 320px;
+                padding-bottom: 120px;
+                scroll-padding-bottom: 130px;
+            }
+
+            .pagina-movil .barra-superior > .menu {
+                display: none;
+            }
+
+            .pagina-movil .menu {
+                position: fixed;
+                z-index: 20;
+                right: auto;
+                bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+                left: 50%;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-column: auto;
+                grid-row: auto;
+                gap: 4px;
+                width: calc(100% - 24px);
+                max-width: 520px;
+                overflow: visible;
+                margin: 0;
+                padding: 9px 10px;
+                transform: translateX(-50%);
+                border: 1px solid rgba(255, 255, 255, .75);
+                border-radius: 32px;
+                background: rgba(7, 59, 114, .94);
+                box-shadow: 0 8px 28px rgba(4, 25, 48, .3);
+                backdrop-filter: blur(12px);
+            }
+
+            .pagina-movil .menu a {
+                display: flex;
+                min-width: 0;
+                min-height: 36px;
+                align-items: center;
+                justify-content: center;
+                padding: 6px 3px;
+                border-radius: 20px;
+                color: #fff;
+                font-size: clamp(8px, 2.5vw, 11px);
+                line-height: 1.15;
+                text-align: center;
+                white-space: normal;
+            }
+
+            .pagina-movil .menu a[aria-current="page"] {
+                background: rgba(255, 255, 255, .2);
+            }
+
+            .pagina-movil .menu a[aria-current="page"]::after {
+                display: none;
+            }
+
+            .pagina-movil .destinos-pagina .destinos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .pagina-movil .destinos-grid .destino-card {
+                min-width: 0;
+            }
+
+            .pagina-movil .destino-card-foto img {
+                width: 100%;
+                height: clamp(88px, 25vw, 110px);
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .pagina-movil .destino-card-insignia,
+            .pagina-movil .destino-card-rutas {
+                top: 6px;
+                padding: 4px 5px;
+                font-size: 8px;
+            }
+
+            .pagina-movil .destino-card-insignia {
+                left: 6px;
+            }
+
+            .pagina-movil .destino-card-rutas {
+                right: 6px;
+            }
+
+            .pagina-movil .destino-card-contenido {
+                min-height: 0;
+                padding: 9px;
+            }
+
+            .pagina-movil .destino-card-contenido .paquete-region {
+                margin-bottom: 4px;
+                font-size: 8px;
+                letter-spacing: .7px;
+            }
+
+            .pagina-movil .destino-card-contenido h2 {
+                margin: 0;
+                font-size: 13px;
+                line-height: 1.25;
+            }
+
+            .pagina-movil .destino-card-descripcion {
+                display: -webkit-box;
+                min-height: 0;
+                margin: 6px 0 8px;
+                overflow: hidden;
+                font-size: 10px;
+                line-height: 1.4;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+            }
+
+            .pagina-movil .destino-card-precio {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 2px;
+                margin-bottom: 8px;
+                font-size: 9px;
+            }
+
+            .pagina-movil .destino-card-precio strong {
+                font-size: 11px;
+                white-space: normal;
+            }
+
+            .pagina-movil .destinos-grid .boton-destino {
+                min-height: 34px;
+                padding: 0 5px;
+                font-size: 10px;
+            }
+
+            .pagina-movil .tarjetas-destacadas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .pagina-movil .destino-destacado img {
+                height: clamp(90px, 28vw, 120px);
+            }
+
+            .pagina-movil .destino-destacado .destino-texto {
+                padding: 9px;
+            }
+
+            .pagina-movil .destino-destacado .destino-texto strong {
+                font-size: 11px;
+            }
+
+            .pagina-movil #paquetes .paquetes-grid,
+            .pagina-movil #promociones .promociones-grid,
+            .pagina-movil #experiencias .rejilla-informacion,
+            .pagina-movil #galeria .galeria-destinos,
+            .pagina-movil #galeria .galeria-fotos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .pagina-movil #experiencias .rejilla-informacion {
+                display: grid;
+            }
+
+            .pagina-movil #paquetes .paquete-card,
+            .pagina-movil #promociones .oferta-card {
+                min-width: 0;
+                padding: 0 10px 10px;
+            }
+
+            .pagina-movil #paquetes .paquete-imagen,
+            .pagina-movil #promociones .paquete-imagen {
+                width: calc(100% + 20px);
+                height: 100px;
+                margin: 0 -10px 9px;
+            }
+
+            .pagina-movil #paquetes .paquete-icono {
+                width: 34px;
+                height: 34px;
+                margin-bottom: 8px;
+                font-size: 18px;
+            }
+
+            .pagina-movil #paquetes .paquete-card h2,
+            .pagina-movil #promociones .oferta-card h2 {
+                margin-bottom: 6px;
+                font-size: 14px;
+                line-height: 1.25;
+            }
+
+            .pagina-movil #paquetes .paquete-region,
+            .pagina-movil #promociones .paquete-region {
+                font-size: 8px;
+            }
+
+            .pagina-movil #paquetes .paquete-card > p:not(.paquete-region):not(.precio) {
+                display: -webkit-box;
+                overflow: hidden;
+                font-size: 10px;
+                line-height: 1.4;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+            }
+
+            .pagina-movil #paquetes .incluye {
+                margin: 8px 0 6px;
+                padding-left: 14px;
+                font-size: 9px;
+                line-height: 1.4;
+            }
+
+            .pagina-movil #paquetes .precio {
+                padding-top: 8px;
+                font-size: 16px;
+            }
+
+            .pagina-movil #paquetes .boton-paquete,
+            .pagina-movil #promociones .boton-paquete {
+                min-height: 34px;
+                margin-top: 9px;
+                padding: 6px;
+                font-size: 10px;
+                line-height: 1.25;
+            }
+
+            .pagina-movil #promociones .oferta-etiqueta {
+                top: 6px;
+                left: 6px;
+                padding: 4px 6px;
+                font-size: 8px;
+            }
+
+            .pagina-movil #promociones .oferta-precios {
+                gap: 6px;
+                font-size: 9px;
+                line-height: 1.35;
+            }
+
+            .pagina-movil #experiencias .tarjeta {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .pagina-movil #experiencias .experiencia-imagen {
+                height: 100px;
+                margin: 0 0 9px;
+            }
+
+            .pagina-movil #experiencias .icono-seccion {
+                margin-bottom: 8px;
+                font-size: 20px;
+            }
+
+            .pagina-movil #experiencias .tarjeta h2 {
+                margin-bottom: 7px;
+                font-size: 14px;
+                line-height: 1.25;
+            }
+
+            .pagina-movil #experiencias .lista-iconos {
+                padding-left: 14px;
+                font-size: 9px;
+                line-height: 1.4;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card {
+                min-width: 0;
+                padding: 0 10px 10px;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card img {
+                width: calc(100% + 20px);
+                height: 100px;
+                margin: 0 -10px 8px;
+                border-radius: 0;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card .paquete-region {
+                margin-bottom: 4px;
+                font-size: 8px;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card h2 {
+                margin-bottom: 5px;
+                font-size: 13px;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card p {
+                display: -webkit-box;
+                min-height: 0;
+                margin-bottom: 8px;
+                overflow: hidden;
+                font-size: 10px;
+                line-height: 1.4;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+            }
+
+            .pagina-movil #galeria .galeria-destino-card .enlace-galeria {
+                font-size: 10px;
+            }
+
+            .pagina-movil #galeria .galeria-fotos img {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="home-page pagina-movil">
+    <main class="home-main">
+    <div class="hero-shell">
+        <header class="barra-superior">
+            <a class="marca" href="#inicio" aria-label="Viajando con Veracruz, inicio">
+                <span class="marca-icono" aria-hidden="true">✦</span>
+                <span class="marca-texto">
+                    <strong>Viajando <span>con Veracruz</span></strong>
+                    <small>Tu próxima aventura comienza aquí</small>
+                </span>
+            </a>
+
+            <nav class="menu" aria-label="Navegación principal">
+                <a href="#inicio" aria-current="page">Inicio</a>
+                <a href="#destinos">Destinos</a>
+                <a href="#paquetes">Paquetes</a>
+                <a href="#experiencias">Experiencias</a>
+                <a href="#promociones">Promociones</a>
+                <a href="#galeria">Galería</a>
+                <a href="#resenas">Reseñas</a>
+                <a href="#sobre-nosotros">Nosotros</a>
+            </nav>
+
+            <div class="cuenta">
+                <a id="enlace-sesion" class="sesion" href="#registro">Iniciar sesión</a>
+                <section id="perfil" class="perfil" aria-label="Perfil de usuario" hidden>
+                    <button id="perfil-foto" class="perfil-foto" type="button" aria-label="Abrir opciones del perfil" aria-controls="panel-perfil" aria-expanded="false">👤</button>
+                </section>
+            </div>
+        </header>
+
+        <section id="panel-perfil" class="panel-perfil" aria-label="Opciones de perfil" hidden>
+            <h2 id="perfil-nombre"></h2>
+            <p id="perfil-email" class="panel-perfil-email"></p>
+            <p>Elige una imagen predeterminada:</p>
+            <div class="opciones-avatar" aria-label="Fotos de perfil predeterminadas">
+                <button class="avatar-predeterminado" type="button" data-foto="imagenes/perfil-1.svg" aria-label="Usar avatar azul">
+                    <img src="imagenes/perfil-1.svg" alt="">
+                </button>
+                <button class="avatar-predeterminado" type="button" data-foto="imagenes/perfil-2.svg" aria-label="Usar avatar naranja">
+                    <img src="imagenes/perfil-2.svg" alt="">
+                </button>
+                <button class="avatar-predeterminado" type="button" data-foto="imagenes/perfil-3.svg" aria-label="Usar avatar morado">
+                    <img src="imagenes/perfil-3.svg" alt="">
+                </button>
+            </div>
+            <button id="boton-cambiar-foto" type="button">Subir una foto</button>
+            <button id="boton-cerrar-sesion" type="button">Cerrar sesión</button>
+            <input id="selector-foto" type="file" accept="image/*" hidden>
+            <p id="perfil-error" class="panel-perfil-error" role="status" hidden></p>
+        </section>
+
+        <section id="inicio" class="hero-banner" aria-labelledby="titulo-principal">
+            <div class="hero-contenido">
+                <p class="hero-etiqueta"><span aria-hidden="true">✦</span> VIAJES HECHOS PARA TI</p>
+                <h1 id="titulo-principal">Descubre Veracruz<br>con confianza</h1>
+                <p class="hero-copy">Playas, pueblos mágicos y aventuras inolvidables. Encuentra tu próxima historia en un solo lugar.</p>
+                <div class="hero-acciones">
+                    <a class="accion-principal" href="#buscador">Planea tu viaje <span aria-hidden="true">→</span></a>
+                    <a class="accion-secundaria" href="#destinos"><span aria-hidden="true">⌖</span> Explorar destinos</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="contenido-inicio">
+        <section id="buscador" class="buscador-viaje" aria-label="Buscador de viajes">
+            <nav class="buscador-tabs" aria-label="Explorar opciones de viaje">
+                <a class="activo" href="#destinos" aria-current="page"><span aria-hidden="true">⌖</span> Destinos</a>
+                <a href="#paquetes"><span aria-hidden="true">▣</span> Paquetes</a>
+                <a href="#experiencias"><span aria-hidden="true">✧</span> Experiencias</a>
+                <a href="#promociones"><span aria-hidden="true">％</span> Promociones</a>
+            </nav>
+            <form id="formulario-buscador" class="formulario-buscador">
+                <div class="campo-buscador campo-destino">
+                    <label for="buscador-destino">Destino</label>
+                    <select id="buscador-destino" name="destino" required>
+                        <option value="">¿A dónde quieres ir?</option>
+                        <option value="veracruz">Veracruz y Boca del Río</option>
+                        <option value="orizaba">Orizaba</option>
+                        <option value="jalcomulco">Jalcomulco</option>
+                        <option value="coatepec">Coatepec y Xico</option>
+                        <option value="costa-esmeralda">Costa Esmeralda</option>
+                        <option value="papantla">Papantla y El Tajín</option>
+                        <option value="catemaco">Catemaco y Los Tuxtlas</option>
+                        <option value="tlacotalpan">Tlacotalpan</option>
+                        <option value="cordoba">Córdoba</option>
+                        <option value="naolinco">Naolinco</option>
+                        <option value="la-antigua">La Antigua</option>
+                        <option value="zozocolco">Zozocolco</option>
+                        <option value="cempoala">Cempoala</option>
+                        <option value="tuxpan">Tuxpan</option>
+                    </select>
+                </div>
+                <div class="campo-buscador">
+                    <label for="buscador-fecha">Fecha de salida</label>
+                    <input id="buscador-fecha" name="fecha" type="date" required>
+                </div>
+                <div class="campo-buscador campo-cantidad">
+                    <label for="buscador-dias">Días</label>
+                    <input id="buscador-dias" name="dias" type="number" min="1" max="30" value="2" required>
+                </div>
+                <div class="campo-buscador campo-cantidad">
+                    <label for="buscador-personas">Viajeros</label>
+                    <input id="buscador-personas" name="personas" type="number" min="1" max="30" value="2" required>
+                </div>
+                <button class="boton-buscar" type="submit"><span aria-hidden="true">⌕</span> Buscar</button>
+            </form>
+        </section>
+
+        <section class="beneficios-inicio" aria-label="Ventajas de viajar con nosotros">
+            <div><span aria-hidden="true">✓</span><p><strong>Atención local</strong><small>Conocemos cada rincón de Veracruz</small></p></div>
+            <div><span aria-hidden="true">◷</span><p><strong>Asesoría cercana</strong><small>Te ayudamos a planear tu ruta</small></p></div>
+            <div><span aria-hidden="true">♡</span><p><strong>Experiencias únicas</strong><small>Viajes para recordar toda la vida</small></p></div>
+            <div><span aria-hidden="true">⌖</span><p><strong>Viaja a tu manera</strong><small>Arma una aventura a tu medida</small></p></div>
+        </section>
+
+        <section class="destinos-destacados" aria-labelledby="titulo-destacados">
+            <div class="encabezado-destacados">
+                <div>
+                    <p class="sobrelinea">INSPIRACIÓN PARA TU VIAJE</p>
+                    <h2 id="titulo-destacados">Lugares que te van a encantar</h2>
+                </div>
+                <a href="#destinos">Ver todos los destinos <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="tarjetas-destacadas">
+                <a class="destino-destacado" href="?destino=veracruz#destinos-grid">
+                    <img src="imagenes/costa%20del%20golfo.jpg" alt="Playa y mar en Veracruz" loading="lazy">
+                    <span class="destino-texto"><small>COSTA DEL GOLFO</small><strong>Veracruz y Boca del Río</strong></span>
+                </a>
+                <a class="destino-destacado" href="?destino=orizaba#destinos-grid">
+                    <img src="imagenes/pico%20de%20orizaba.jpg" alt="Montañas de la región de Orizaba" loading="lazy">
+                    <span class="destino-texto"><small>ALTAS MONTAÑAS</small><strong>Orizaba</strong></span>
+                </a>
+                <a class="destino-destacado" href="?destino=jalcomulco#destinos-grid">
+                    <img src="imagenes/jalcomulco.jpg" alt="Río y vegetación en Jalcomulco" loading="lazy">
+                    <span class="destino-texto"><small>AVENTURA Y NATURALEZA</small><strong>Jalcomulco</strong></span>
+                </a>
+                <a class="destino-destacado" href="?destino=coatepec#destinos-grid">
+                    <img src="imagenes/coatepec.jpg" alt="Paisaje de Coatepec" loading="lazy">
+                    <span class="destino-texto"><small>CULTURA Y CAFÉ</small><strong>Coatepec y Xico</strong></span>
+                </a>
+            </div>
+        </section>
+    </div>
+    </main>
+
+    <footer class="pie-inicio">
+        <p>© 2026 Viajando con Veracruz · Tu aventura comienza aquí</p>
+        <p>Operadores: <a href="tel:9221047256">9221047256</a> · <a href="tel:9223690748">9223690748</a></p>
+    </footer>
+
+    
+
+<section id="destinos" class="seccion-pagina pagina-ui destinos-body">
+
+    <main class="contenedor paquetes-pagina destinos-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="titulo-seccion">
+            <p class="etiqueta">DESCUBRE EL ESTADO</p>
+            <h1>Destinos destacados</h1>
+            <p>Explora nuestra selección de lugares inolvidables y encuentra el viaje perfecto para ti.</p>
+        </header>
+
+        <section class="paquetes-grid destinos-grid" id="destinos-grid" aria-label="Destinos disponibles"></section>
+
+        <section class="solicitud tarjeta destino-reserva viaje-reserva" id="solicitud-destino" aria-labelledby="titulo-solicitud" hidden>
+            <p class="etiqueta">ARMA TU VIAJE</p>
+            <h2 id="titulo-solicitud">Solicita tu destino</h2>
+            <p id="descripcion-solicitud">Completa el cuestionario para cotizar tu viaje.</p>
+
+            <form id="formulario-destino" class="formulario formulario-viaje">
+                <div class="campos-dobles">
+                    <div>
+                        <label for="personas-destino">¿Para cuántas personas?</label>
+                        <input id="personas-destino" name="personas" type="number" min="1" max="30" value="2" required>
+                    </div>
+                    <div>
+                        <label for="dias-destino">¿Cuántos días durará el viaje?</label>
+                        <input id="dias-destino" name="dias" type="number" min="1" max="30" value="2" required>
+                    </div>
+                </div>
+
+                <label for="fecha-viaje">¿Qué día quieres viajar?</label>
+                <input id="fecha-viaje" name="fecha" type="date" required>
+
+                <div class="campos-dobles">
+                    <div>
+                        <label for="hotel">Hotel por persona y noche</label>
+                        <select id="hotel" name="hotel" required>
+                            <option value="0">Sin hotel ($0)</option>
+                            <option value="850">Hotel económico ($850 MXN)</option>
+                            <option value="1500">Hotel confort ($1,500 MXN)</option>
+                            <option value="2600">Hotel premium ($2,600 MXN)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="transporte">Transporte por persona</label>
+                        <select id="transporte" name="transporte" required>
+                            <option value="0">Sin transporte ($0)</option>
+                            <option value="350">Autobús ($350 MXN)</option>
+                            <option value="900">Van turística ($900 MXN)</option>
+                            <option value="1800">Transporte privado ($1,800 MXN)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <fieldset class="rutas-destino">
+                    <legend>Elige las rutas turísticas que quieres visitar</legend>
+                    <div id="rutas-disponibles"></div>
+                </fieldset>
+
+                <section class="resumen-precio" aria-live="polite">
+                    <h3>Resumen de tu viaje</h3>
+                    <p id="detalle-precio"></p>
+                    <p class="precio-total">Total estimado: <strong id="precio-total">$0 MXN</strong></p>
+                </section>
+
+                <h3 class="titulo-pago">Datos para solicitar tu viaje</h3>
+                <p class="aviso-demostracion">Esta solicitud no procesa pagos ni guarda datos bancarios. El precio es una estimación; el equipo confirmará disponibilidad y detalles contigo.</p>
+
+                <div class="campos-dobles">
+                    <div>
+                        <label for="nombre-destino">Nombre completo</label>
+                        <input id="nombre-destino" name="nombre" type="text" autocomplete="cc-name" placeholder="Nombre completo" required>
+                    </div>
+                    <div>
+                        <label for="correo-destino">Correo electrónico</label>
+                        <input id="correo-destino" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+                    </div>
+                </div>
+
+                <button class="boton boton-principal boton-enviar" type="submit">Preparar solicitud de viaje</button>
+                <p id="mensaje-exito-destino" class="mensaje-exito" role="status" hidden></p>
+                <a id="enlace-correo-destino" class="boton boton-principal boton-correo" target="_blank" rel="noopener noreferrer" hidden>Enviar solicitud por WhatsApp</a>
+            </form>
+        </section>
+    </main>
+
+    
+
+</section>
+<section id="paquetes" class="seccion-pagina pagina-ui">
+
+<main class="contenedor paquetes-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="titulo-seccion">
+            <p class="etiqueta">AGENCIA DE VIAJES</p>
+            <h1>Paquetes por todo Veracruz</h1>
+            <p>Elige una experiencia y nosotros nos encargamos de organizar tu aventura.</p>
+        </header>
+
+        <section class="paquetes-grid" aria-label="Paquetes disponibles">
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="./imagenes/san%20juam%20de%20ulua.jpg?v=2" alt="Malecón de Veracruz y San Juan de Ulúa" loading="lazy">
+                <div class="paquete-icono">🌊</div>
+                <p class="paquete-region">COSTA DEL GOLFO</p>
+                <h2>Escapada Jarocha</h2>
+                <p>3 días y 2 noches para conocer el malecón, el Acuario y San Juan de Ulúa.</p>
+                <ul class="incluye">
+                    <li>Hospedaje y desayuno</li>
+                    <li>Tour por el centro histórico</li>
+                    <li>Traslados locales</li>
+                </ul>
+                <p class="precio">$3,499 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Escapada Jarocha">Solicitar paquete</button>
+            </article>
+
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="imagenes/orizaba%20magica.webp" alt="Orizaba Mágica" loading="lazy">
+                <div class="paquete-icono">🏔️</div>
+                <p class="paquete-region">ALTAS MONTAÑAS</p>
+                <h2>Orizaba Mágica</h2>
+                <p>Un fin de semana entre pueblos mágicos, teleférico y paisajes de montaña.</p>
+                <ul class="incluye">
+                    <li>2 días y 1 noche de hospedaje</li>
+                    <li>Entrada al teleférico</li>
+                    <li>Recorrido guiado por Orizaba</li>
+                </ul>
+                <p class="precio">$2,850 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Orizaba Mágica">Solicitar paquete</button>
+            </article>
+
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="imagenes/jalcomulco.jpg" alt="Río rodeado de naturaleza en Jalcomulco" loading="lazy">
+                <div class="paquete-icono">🌿</div>
+                <p class="paquete-region">AVENTURA Y NATURALEZA</p>
+                <h2>Aventura en Jalcomulco</h2>
+                <p>Adrenalina y descanso en la naturaleza con rafting y senderismo.</p>
+                <ul class="incluye">
+                    <li>Rafting con equipo incluido</li>
+                    <li>Hospedaje en eco-lodge</li>
+                    <li>Senderismo y desayuno</li>
+                </ul>
+                <p class="precio">$5,200 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Aventura en Jalcomulco">Solicitar paquete</button>
+            </article>
+
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="imagenes/coatepec.jpg" alt="Pueblo y paisaje de Coatepec" loading="lazy">
+                <div class="paquete-icono">☕</div>
+                <p class="paquete-region">CULTURA Y CAFÉ</p>
+                <h2>Coatepec Cafetalero</h2>
+                <p>Prueba el mejor café de Veracruz y recorre calles llenas de historia.</p>
+                <ul class="incluye">
+                    <li>Visita a finca cafetalera</li>
+                    <li>Degustación de café</li>
+                    <li>Tour por Coatepec y Xico</li>
+                </ul>
+                <p class="precio">$3,150 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Coatepec Cafetalero">Solicitar paquete</button>
+            </article>
+
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="imagenes/costa%20esmeralda.jpg" alt="Playa tropical de Costa Esmeralda" loading="lazy">
+                <div class="paquete-icono">🦀</div>
+                <p class="paquete-region">COSTA ESMERALDA</p>
+                <h2>Sol y playa</h2>
+                <p>Relájate en playas tranquilas y disfruta la gastronomía de la costa norte.</p>
+                <ul class="incluye">
+                    <li>3 días y 2 noches frente al mar</li>
+                    <li>Desayunos incluidos</li>
+                    <li>Tour en lancha por manglares</li>
+                </ul>
+                <p class="precio">$4,650 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Sol y playa en Costa Esmeralda">Solicitar paquete</button>
+            </article>
+
+            <article class="paquete-card">
+                <img class="paquete-imagen" src="imagenes/tajin.webp" alt="Zona arqueológica de El Tajín" loading="lazy">
+                <div class="paquete-icono">🗿</div>
+                <p class="paquete-region">RUTA DEL TOTONACAPAN</p>
+                <h2>Raíces de Veracruz</h2>
+                <p>Conoce Papantla, El Tajín y la tradición viva de la cultura totonaca.</p>
+                <ul class="incluye">
+                    <li>Entrada a la zona arqueológica</li>
+                    <li>Guía cultural certificado</li>
+                    <li>Hospedaje y transporte</li>
+                </ul>
+                <p class="precio">$4,900 <span>MXN por persona</span></p>
+                <button class="boton boton-paquete" type="button" data-paquete="Raíces de Veracruz">Solicitar paquete</button>
+            </article>
+        </section>
+
+        <section class="solicitud tarjeta viaje-reserva paquete-reserva" id="solicitud-paquete">
+            <p class="etiqueta">PLANIFIQUEMOS TU VIAJE</p>
+            <h2>Solicita tu paquete</h2>
+            <p>Personaliza los datos de tu viaje y revisa el costo estimado antes de preparar tu solicitud.</p>
+            <p><strong>Operadores:</strong> <a href="tel:9221047256">9221047256</a> · <a href="tel:9223690748">9223690748</a></p>
+            <form id="formulario-paquete" class="formulario formulario-viaje">
+                <label for="paquete">Paquete de interés</label>
+                <select id="paquete" name="paquete" required>
+                    <option value="">Selecciona un paquete</option>
+                    <option value="Escapada Jarocha" data-precio="3499" data-dias="3">Escapada Jarocha</option>
+                    <option value="Orizaba Mágica" data-precio="2850" data-dias="2">Orizaba Mágica</option>
+                    <option value="Aventura en Jalcomulco" data-precio="5200" data-dias="2">Aventura en Jalcomulco</option>
+                    <option value="Coatepec Cafetalero" data-precio="3150" data-dias="2">Coatepec Cafetalero</option>
+                    <option value="Sol y playa en Costa Esmeralda" data-precio="4650" data-dias="3">Sol y playa en Costa Esmeralda</option>
+                    <option value="Raíces de Veracruz" data-precio="4900" data-dias="2">Raíces de Veracruz</option>
+                </select>
+
+                <div class="campos-dobles">
+                    <div>
+                        <label for="personas-paquete">¿Para cuántas personas?</label>
+                        <input id="personas-paquete" name="personas" type="number" min="1" max="30" value="2" required>
+                    </div>
+                    <div>
+                        <label for="fecha">¿Qué día quieres viajar?</label>
+                        <input id="fecha" name="fecha" type="date" required>
+                    </div>
+                </div>
+
+                <section class="resumen-precio resumen-paquete" aria-live="polite">
+                    <h3>Resumen de tu viaje</h3>
+                    <p id="detalle-paquete">Selecciona un paquete para ver el costo estimado.</p>
+                    <p class="precio-total">Total estimado: <strong id="precio-paquete">$0 MXN</strong></p>
+                </section>
+
+                <h3 class="titulo-pago">Datos para solicitar tu viaje</h3>
+                <p class="aviso-demostracion">Esta solicitud no procesa pagos ni guarda datos bancarios. El precio es una estimación; el equipo confirmará disponibilidad y detalles contigo.</p>
+
+                <div class="campos-dobles">
+                    <div>
+                        <label for="nombre-paquete">Nombre completo</label>
+                        <input id="nombre-paquete" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+                    </div>
+                    <div>
+                        <label for="correo-paquete">Correo electrónico</label>
+                        <input id="correo-paquete" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+                    </div>
+                </div>
+
+                <label for="comentarios">¿Qué te gustaría agregar?</label>
+                <textarea id="comentarios" name="comentarios" placeholder="Cuéntanos si deseas transporte, actividades adicionales o alguna fecha flexible."></textarea>
+                <button class="boton boton-principal boton-enviar" type="submit">Preparar solicitud de viaje</button>
+                <p id="mensaje-exito-paquete" class="mensaje-exito" role="status" hidden></p>
+                <a id="enlace-correo-paquete" class="boton boton-principal boton-correo" target="_blank" rel="noopener noreferrer" hidden>Enviar solicitud por WhatsApp</a>
+            </form>
+        </section>
+    </main>
+    
+
+</section>
+<section id="experiencias" class="seccion-pagina pagina-ui">
+
+<main class="contenedor">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="portada-nosotros">
+            <span class="sello">VERACRUZ</span>
+            <h1>Descubre y disfruta</h1>
+            <p>Explora la costa, la naturaleza, la historia y la cultura de Veracruz con experiencias únicas para cada tipo de viajero.</p>
+        </header>
+
+        <div class="rejilla-informacion">
+            <section class="tarjeta tarjeta-color">
+                <img class="experiencia-imagen" src="https://eldespertadorpanamericano.com/wp-content/uploads/2024/09/veracruz-mexico-beaches.jpg" loading="lazy">
+                <div class="icono-seccion">🏖️</div>
+                <div>
+                    <h2>Playas y mar</h2>
+                    <ul class="lista-iconos">
+                        <li>Visitas a playas de Veracruz y Boca del Río.</li>
+                        <li>Paseos en lancha.</li>
+                        <li>Snorkel y actividades acuáticas.</li>
+                        <li>Recorridos por la costa.</li>
+                        <li>Paseos al atardecer.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="tarjeta tarjeta-color">
+                <img class="experiencia-imagen" src="https://deliciasveracruzanas.com/wp-content/uploads/2024/08/IMG_2042.jpeg" alt="Río y naturaleza de Veracruz" loading="lazy">
+                <div class="icono-seccion">🌿</div>
+                <div>
+                    <h2>Naturaleza y aventura</h2>
+                    <ul class="lista-iconos">
+                        <li>Senderismo y recorridos ecológicos.</li>
+                        <li>Visitas a cascadas y ríos.</li>
+                        <li>Tours de naturaleza.</li>
+                        <li>Paseos en kayak.</li>
+                        <li>Observación de flora y fauna.</li>
+                        <li>Actividades de aventura y ecoturismo.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="tarjeta tarjeta-color">
+                <img class="experiencia-imagen" src="https://tipsparatuviaje.com/wp-content/uploads/2019/08/el-tajin.jpg" alt="Edificio histórico y arquitectura" loading="lazy">
+                <div class="icono-seccion">🏛️</div>
+                <div>
+                    <h2>Cultura e historia</h2>
+                    <ul class="lista-iconos">
+                        <li>Recorridos por el centro histórico de Veracruz.</li>
+                        <li>Visita al Fuerte de San Juan de Ulúa.</li>
+                        <li>Tours por pueblos y lugares históricos.</li>
+                        <li>Visitas a museos.</li>
+                        <li>Recorridos arquitectónicos.</li>
+                        <li>Experiencias relacionadas con las tradiciones veracruzanas.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="tarjeta tarjeta-color">
+                <img class="experiencia-imagen" src="https://programadestinosmexico.com/que-ver/maravillas-naturales/veracruz/GASTRONOMIA%20VERACRUZ.jpg" alt="Comida tradicional servida en una mesa" loading="lazy">
+                <div class="icono-seccion">🎶</div>
+                <div>
+                    <h2>Cultura, gastronomía y entretenimiento</h2>
+                    <ul class="lista-iconos">
+                        <li>Recorridos relacionados con el Carnaval de Veracruz.</li>
+                        <li>Presentaciones de música y danza tradicional.</li>
+                        <li>Visitas a mercados y zonas artesanales.</li>
+                        <li>Experiencias con fiestas y tradiciones locales.</li>
+                        <li>Tours gastronómicos y degustación de platillos típicos.</li>
+                        <li>Sesiones fotográficas, tours personalizados y paquetes para familias, parejas y grupos.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</section>
+<section id="promociones" class="seccion-pagina pagina-ui">
+
+<main class="contenedor paquetes-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="titulo-seccion">
+            <p class="etiqueta">OFERTAS PARA VIAJAR MÁS</p>
+            <h1>Promociones en Veracruz</h1>
+            <p>Elige entre 14 destinos y ahorra 15% en tu estancia, hospedaje y transporte. Precios por persona para un viaje de 2 días y 1 noche.</p>
+        </header>
+
+        <section class="paquetes-grid promociones-grid" id="promociones-grid" aria-label="Destinos con descuento"></section>
+        <p class="aviso-promocion">La cotización promocional incluye el precio del destino por 2 días, una noche de hotel económico y un viaje en autobús por persona. Las rutas turísticas se cotizan por separado.</p>
+    </main>
+    
+
+</section>
+<section id="galeria" class="seccion-pagina pagina-ui">
+
+<main class="contenedor paquetes-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+        <header class="titulo-seccion" id="encabezado-galeria">
+            <p class="etiqueta">DESCUBRE VERACRUZ</p>
+            <h1>Galería de destinos</h1>
+            <p>Elige un destino para conocer sus paisajes, lugares y experiencias.</p>
+        </header>
+        <section class="galeria-destinos" id="lista-destinos" aria-label="Destinos disponibles"></section>
+        <section class="galeria-detalle" id="detalle-destino" hidden></section>
+    </main>
+    
+
+</section>
+<section id="sobre-nosotros" class="seccion-pagina pagina-ui">
+
+<main class="contenedor nosotros">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+        <header class="portada-nosotros">
+            <span class="sello">SOBRE NOSOTROS</span>
+            <h1>Conoce nuestra agencia</h1>
+            <p>Diseñamos viajes para descubrir Veracruz  de una manera auténtica, cómoda y memorable.</p>
+        </header>
+
+        <section class="tarjeta">
+            <div class="icono-seccion">✈</div>
+            <div>
+                <h2>Misión</h2>
+            <p>
+                Ofrecer a nuestros clientes viajes únicos, accesibles y organizados,
+                con experiencias adaptadas a sus necesidades para que descubran y
+                disfruten los mejores destinos de México.
+            </p>
+            <h3>¿Por qué elegirnos?</h3>
+            <ul class="lista-check">
+                <li>Atención personalizada.</li>
+                <li>Paquetes para diferentes presupuestos.</li>
+                <li>Conocimiento de destinos mexicanos.</li>
+                <li>Facilidad para organizar viajes.</li>
+                <li>Experiencias adaptadas al cliente.</li>
+            </ul>
+            </div>
+        </section>
+
+        <div class="rejilla-informacion">
+            <section class="tarjeta tarjeta-color">
+                <div class="icono-seccion">🧳</div>
+                <h2>Nuestros servicios</h2>
+                <ul class="lista-iconos">
+                    <li>Paquetes turísticos.</li>
+                    <li>Hospedaje.</li>
+                    <li>Transporte.</li>
+                    <li>Tours y excursiones.</li>
+                    <li>Actividades culturales y recreativas.</li>
+                </ul>
+            </section>
+
+            <section class="tarjeta tarjeta-color">
+                <div class="icono-seccion">🗺</div>
+                <h2>Destinos que ofrecemos</h2>
+                <ul class="lista-iconos">
+                    <li>Playas.</li>
+                    <li>Ciudades coloniales.</li>
+                    <li>Pueblos Mágicos.</li>
+                    <li>Zonas arqueológicas.</li>
+                    <li>Destinos naturales.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="llamada-accion">
+            <h2>Tu próxima aventura comienza aquí</h2>
+            <p>Permítenos crear un viaje pensado especialmente para ti.</p>
+            <a class="boton-accion" href="?seccion=paquetes#solicitud-paquete">Planear mi viaje</a>
+        </section>
+    </main>
+
+</section>
+<section id="resenas" class="seccion-pagina pagina-ui">
+
+<main class="contenedor resenas-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="titulo-seccion">
+            <p class="etiqueta">TU OPINIÓN NOS AYUDA</p>
+            <h1>Comparte tu experiencia</h1>
+            <p>Cuéntanos qué te gustó o qué podemos mejorar en nuestros destinos, experiencias, paquetes y promociones.</p>
+        </header>
+
+        <section class="tarjeta formulario-resena" aria-labelledby="titulo-formulario-resena">
+            <h2 id="titulo-formulario-resena">Escribe una reseña</h2>
+            <form id="formulario-resena" class="formulario">
+                <label for="nombre-resena">Tu nombre <span>(opcional)</span></label>
+                <input id="nombre-resena" name="nombre" type="text" maxlength="80" autocomplete="name" placeholder="¿Cómo te llamas?">
+
+                <fieldset class="calificacion-resena">
+                    <legend>¿Cuántas estrellas nos das?</legend>
+                    <div class="estrellas-opciones">
+                        <input id="estrella-5" name="calificacion" type="radio" value="5" aria-label="5 estrellas" required>
+                        <label for="estrella-5" title="5 estrellas">★</label>
+                        <input id="estrella-4" name="calificacion" type="radio" value="4" aria-label="4 estrellas">
+                        <label for="estrella-4" title="4 estrellas">★</label>
+                        <input id="estrella-3" name="calificacion" type="radio" value="3" aria-label="3 estrellas">
+                        <label for="estrella-3" title="3 estrellas">★</label>
+                        <input id="estrella-2" name="calificacion" type="radio" value="2" aria-label="2 estrellas">
+                        <label for="estrella-2" title="2 estrellas">★</label>
+                        <input id="estrella-1" name="calificacion" type="radio" value="1" aria-label="1 estrella">
+                        <label for="estrella-1" title="1 estrella">★</label>
+                    </div>
+                </fieldset>
+
+                <div class="campos-dobles">
+                    <div>
+                        <label for="categoria-resena">¿Qué quieres evaluar?</label>
+                        <select id="categoria-resena" name="categoria" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Experiencias">Experiencias</option>
+                            <option value="Paquetes">Paquetes</option>
+                            <option value="Promociones">Promociones</option>
+                            <option value="Destinos">Destinos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="elemento-resena">¿Qué aspecto no te gustó?</label>
+                        <select id="elemento-resena" name="elemento" required disabled>
+                            <option value="">Primero selecciona una categoría</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="comentario-resena">Tu comentario</label>
+                <textarea id="comentario-resena" name="comentario" maxlength="1000" placeholder="Cuéntanos qué pasó y qué podríamos mejorar..." required></textarea>
+
+                <button class="boton boton-principal boton-enviar" type="submit">Enviar reseña</button>
+                <p id="estado-resena" class="estado-resena" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="lista-resenas" aria-labelledby="titulo-lista-resenas">
+            <h2 id="titulo-lista-resenas">Reseñas compartidas</h2>
+            <p id="sin-resenas" class="sin-resenas">Aún no hay reseñas. ¡Sé la primera persona en compartir la tuya!</p>
+            <div id="resenas-guardadas" class="resenas-guardadas"></div>
+        </section>
+    </main>
+    
+
+    
+
+</section>
+<section id="registro" class="seccion-pagina pagina-ui registro-body">
+
+    <div class="registro-burbujas" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <svg class="ola-fondo" viewBox="0 0 2880 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 160 C360 100 360 220 720 160 C1080 100 1080 220 1440 160 C1800 100 1800 220 2160 160 C2520 100 2520 220 2880 160 L2880 320 L0 320 Z"></path>
+    </svg>
+
+    <main id="contenido-registro" class="contenedor registro-pagina">
+        <a class="volver" href="#inicio">← Volver al inicio</a>
+
+        <header class="titulo-seccion">
+            <p class="etiqueta">VIAJANDO CON VERACRUZ</p>
+            <h1>Crear una cuenta</h1>
+            <p>Regístrate para preparar tus próximas aventuras.</p>
+        </header>
+
+        <p class="registro-intro">Completa tus datos para crear tu perfil.</p>
+
+        <form id="formulario-registro" class="formulario-registro">
+            <label for="nombre-registro">Nombre</label>
+            <input id="nombre-registro" name="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+
+            <p class="nota-registro">Tu nombre y email se guardarán solo en este navegador; este sitio no tiene un servidor conectado.</p>
+
+            <button class="boton boton-principal boton-enviar" type="submit">Crear cuenta</button>
+            <p id="estado-registro" class="estado-registro" role="status" hidden></p>
+        </form>
+    </main>
+
+    <div id="registro-perfil" class="registro-perfil" hidden>
+        <button id="registro-avatar" class="registro-avatar" type="button" aria-label="Abrir opciones del perfil" aria-controls="registro-panel" aria-expanded="false">👤</button>
+        <section id="registro-panel" class="registro-panel" aria-label="Opciones de perfil" hidden>
+            <h2 id="registro-nombre"></h2>
+            <p id="registro-email"></p>
+            <p>Elige una imagen predeterminada:</p>
+            <div class="registro-opciones-avatar" aria-label="Fotos de perfil predeterminadas">
+                <button class="registro-avatar-predeterminado" type="button" data-foto="imagenes/perfil-1.svg" aria-label="Usar avatar azul">
+                    <img src="imagenes/perfil-1.svg" alt="">
+                </button>
+                <button class="registro-avatar-predeterminado" type="button" data-foto="imagenes/perfil-2.svg" aria-label="Usar avatar naranja">
+                    <img src="imagenes/perfil-2.svg" alt="">
+                </button>
+                <button class="registro-avatar-predeterminado" type="button" data-foto="imagenes/perfil-3.svg" aria-label="Usar avatar morado">
+                    <img src="imagenes/perfil-3.svg" alt="">
+                </button>
+            </div>
+            <button id="registro-cambiar-foto" class="boton boton-principal" type="button">Cambiar foto de perfil</button>
+            <input id="registro-archivo" class="registro-archivo" type="file" accept="image/*" hidden>
+            <p id="estado-foto" class="registro-panel-error" role="status" hidden></p>
+            <a class="volver" href="#inicio">Volver al inicio</a>
+        </section>
+    </div>
+
+</section>
+<nav class="menu menu-movil" aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#destinos">Destinos</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#promociones">Promociones</a>
+    <a href="#galeria">Galería</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#sobre-nosotros">Nosotros</a>
+</nav>
+<script src="script.js"></script>
+<script src="pwa.js"></script>
+</body>
+<script>{
+        const enlaceSesion = document.querySelector("#enlace-sesion");
+        const perfil = document.querySelector("#perfil");
+        const perfilFoto = document.querySelector("#perfil-foto");
+        const panelPerfil = document.querySelector("#panel-perfil");
+        const botonCambiarFoto = document.querySelector("#boton-cambiar-foto");
+        const botonCerrarSesion = document.querySelector("#boton-cerrar-sesion");
+        const selectorFoto = document.querySelector("#selector-foto");
+        const perfilError = document.querySelector("#perfil-error");
+        const fotosPredeterminadas = [
+            "imagenes/perfil-1.svg",
+            "imagenes/perfil-2.svg",
+            "imagenes/perfil-3.svg"
+        ];
+
+        function mostrarFotoPerfil(foto) {
+            const fotoValida = typeof foto === "string" &&
+                (foto.startsWith("data:image/") || fotosPredeterminadas.includes(foto));
+            const imagen = document.createElement("img");
+            imagen.src = fotoValida ? foto : fotosPredeterminadas[0];
+            imagen.alt = "Foto de perfil";
+            perfilFoto.replaceChildren(imagen);
+        }
+
+        try {
+            const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+            if (usuario && typeof usuario.nombre === "string" && typeof usuario.email === "string") {
+                enlaceSesion.hidden = true;
+                perfil.hidden = false;
+                document.querySelector("#perfil-nombre").textContent = usuario.nombre;
+                document.querySelector("#perfil-email").textContent = usuario.email;
+                mostrarFotoPerfil(usuario.foto);
+            }
+        } catch (error) {
+            perfilError.textContent = "No se pudo cargar el perfil guardado en este navegador.";
+            perfilError.hidden = false;
+        }
+
+        perfilFoto.addEventListener("click", () => {
+            panelPerfil.hidden = !panelPerfil.hidden;
+            perfilFoto.setAttribute("aria-expanded", String(!panelPerfil.hidden));
+        });
+        document.querySelectorAll(".avatar-predeterminado").forEach((boton) => {
+            boton.addEventListener("click", () => {
+                try {
+                    const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+                    if (!usuario || typeof usuario.nombre !== "string" || typeof usuario.email !== "string") {
+                        throw new Error("No se encontró un perfil válido.");
+                    }
+                    usuario.foto = boton.dataset.foto;
+                    localStorage.setItem("perfilUsuario", JSON.stringify(usuario));
+                    mostrarFotoPerfil(usuario.foto);
+                    perfilError.hidden = true;
+                } catch (error) {
+                    perfilError.textContent = "No se pudo guardar la foto de perfil.";
+                    perfilError.hidden = false;
+                }
+            });
+        });
+        botonCambiarFoto.addEventListener("click", () => selectorFoto.click());
+        botonCerrarSesion.addEventListener("click", () => {
+            try {
+                localStorage.removeItem("perfilUsuario");
+                window.location.hash = "registro";
+                window.dispatchEvent(new Event("perfil-actualizado"));
+            } catch (error) {
+                perfilError.textContent = "No se pudo cerrar la sesión. Revisa la configuración de almacenamiento del navegador.";
+                perfilError.hidden = false;
+            }
+        });
+        document.addEventListener("click", (evento) => {
+            if (!perfil.contains(evento.target) && !panelPerfil.contains(evento.target)) {
+                panelPerfil.hidden = true;
+                perfilFoto.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                panelPerfil.hidden = true;
+                perfilFoto.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        selectorFoto.addEventListener("change", () => {
+            const archivo = selectorFoto.files[0];
+            if (!archivo) return;
+
+            perfilError.hidden = true;
+            if (!archivo.type.startsWith("image/")) {
+                perfilError.textContent = "Selecciona un archivo de imagen.";
+                perfilError.hidden = false;
+                selectorFoto.value = "";
+                return;
+            }
+
+            const lector = new FileReader();
+            lector.addEventListener("load", () => {
+                const imagen = new Image();
+                imagen.addEventListener("load", () => {
+                    const lienzo = document.createElement("canvas");
+                    const escala = Math.min(1, 512 / Math.max(imagen.width, imagen.height));
+                    lienzo.width = Math.round(imagen.width * escala);
+                    lienzo.height = Math.round(imagen.height * escala);
+                    const contexto = lienzo.getContext("2d");
+                    if (!contexto) {
+                        perfilError.textContent = "No se pudo procesar la imagen seleccionada.";
+                        perfilError.hidden = false;
+                        return;
+                    }
+                    contexto.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+                    const foto = lienzo.toDataURL("image/jpeg", 0.82);
+
+                    try {
+                        const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+                        if (!usuario || typeof usuario.nombre !== "string" || typeof usuario.email !== "string") {
+                            throw new Error("No se encontró un perfil válido.");
+                        }
+                        usuario.foto = foto;
+                        localStorage.setItem("perfilUsuario", JSON.stringify(usuario));
+                        mostrarFotoPerfil(foto);
+                        selectorFoto.value = "";
+                    } catch (error) {
+                        perfilError.textContent = "No se pudo guardar la foto. Revisa el almacenamiento del navegador.";
+                        perfilError.hidden = false;
+                    }
+                });
+                imagen.addEventListener("error", () => {
+                    perfilError.textContent = "No se pudo abrir la imagen seleccionada.";
+                    perfilError.hidden = false;
+                });
+                imagen.src = lector.result;
+            });
+            lector.addEventListener("error", () => {
+                perfilError.textContent = "No se pudo leer la imagen seleccionada.";
+                perfilError.hidden = false;
+            });
+            lector.readAsDataURL(archivo);
+        });
+
+const formularioBuscador = document.querySelector("#formulario-buscador");
+const fechaBuscador = document.querySelector("#buscador-fecha");
+const fechaLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+
+fechaBuscador.min = fechaLocal;
+formularioBuscador.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    if (!formularioBuscador.reportValidity()) return;
+
+    const parametros = new URLSearchParams(new FormData(formularioBuscador));
+    window.location.href = `?${parametros.toString()}#destinos`;
+});
+
+window.addEventListener('perfil-actualizado', () => window.location.reload());
+
+}
+
+{
+    const root = document.querySelector('#destinos');
+    if (root) {
+const destinos = [
+            {
+                id: "veracruz", nombre: "Veracruz y Boca del Río", region: "COSTA DEL GOLFO", icono: "🌊", precio: 950,
+                imagen: "imagenes/costa%20del%20golfo.jpg",
+                descripcion: "Disfruta el malecón, el Acuario, San Juan de Ulúa, las playas y la gastronomía jarocha.",
+                rutas: [["Centro histórico y malecón", 350], ["Acuario y playas", 450], ["San Juan de Ulúa", 300]]
+            },
+            {
+                id: "orizaba", nombre: "Orizaba", region: "ALTAS MONTAÑAS", icono: "🏔️", precio: 800,
+                imagen: "imagenes/pico%20de%20orizaba.jpg",
+                descripcion: "Recorre calles históricas, sube al teleférico y disfruta los paisajes de montaña.",
+                rutas: [["Centro histórico y Palacio de Hierro", 300], ["Teleférico y Cerro del Borrego", 450], ["Paseo del río Orizaba", 250]]
+            },
+            {
+                id: "jalcomulco", nombre: "Jalcomulco", region: "AVENTURA Y NATURALEZA", icono: "🌿", precio: 1100,
+                imagen: "imagenes/jalcomulco.jpg",
+                descripcion: "Vive la aventura del rafting, el senderismo y el descanso en un entorno natural.",
+                rutas: [["Rafting en el río Pescados", 700], ["Senderismo y cascadas", 400], ["Recorrido de naturaleza", 300]]
+            },
+            {
+                id: "coatepec", nombre: "Coatepec y Xico", region: "CULTURA Y CAFÉ", icono: "☕", precio: 750,
+                imagen: "imagenes/coatepec.jpg",
+                descripcion: "Conoce fincas cafetaleras, prueba café de la región y pasea por calles llenas de historia.",
+                rutas: [["Finca y degustación de café", 400], ["Centro de Coatepec", 250], ["Cascadas y centro de Xico", 350]]
+            },
+            {
+                id: "costa-esmeralda", nombre: "Costa Esmeralda", region: "COSTA ESMERALDA", icono: "🦀", precio: 850,
+                imagen: "imagenes/costa%20esmeralda.jpg",
+                descripcion: "Relájate en playas tranquilas y disfruta paseos en lancha por los manglares.",
+                rutas: [["Playas de Tecolutla", 300], ["Lancha por los manglares", 500], ["Reserva natural", 350]]
+            },
+            {
+                id: "papantla", nombre: "Papantla y El Tajín", region: "RUTA DEL TOTONACAPAN", icono: "🗿", precio: 900,
+                imagen: "imagenes/tajin.webp",
+                descripcion: "Descubre la zona arqueológica de El Tajín y las tradiciones de la cultura totonaca.",
+                rutas: [["Zona arqueológica El Tajín", 500], ["Centro de Papantla", 250], ["Museo Teodoro Cano", 200]]
+            },
+            {
+                id: "catemaco", nombre: "Catemaco y Los Tuxtlas", region: "LAGUNAS Y SELVA", icono: "🌳", precio: 1050,
+                imagen: "imagenes/catemaco.jpg",
+                descripcion: "Explora la laguna, la selva y los paisajes naturales de la región de Los Tuxtlas.",
+                rutas: [["Paseo en lancha por la laguna", 500], ["Reserva de Nanciyaga", 400], ["Salto de Eyipantla", 350]]
+            },
+            {
+                id: "tlacotalpan", nombre: "Tlacotalpan", region: "PATRIMONIO Y TRADICIÓN", icono: "🎨", precio: 780,
+                imagen: "imagenes/tlacopan.webp",
+                descripcion: "Pasea por sus calles coloridas, conoce su arquitectura y disfruta el río Papaloapan.",
+                rutas: [["Centro histórico y plazas", 250], ["Paseo en lancha por el Papaloapan", 450], ["Museo Salvador Ferrando", 180]]
+            },
+            {
+                id: "cordoba", nombre: "Córdoba", region: "HISTORIA Y MONTAÑA", icono: "🌺", precio: 700,
+                imagen: "imagenes/cordoba.jpg",
+                descripcion: "Conoce la historia de la ciudad, sus portales y los paisajes de la zona cafetalera.",
+                rutas: [["Centro histórico y portales", 250], ["Museo del Café", 350], ["Finca cafetalera", 400]]
+            },
+            {
+                id: "naolinco", nombre: "Naolinco", region: "PUEBLO MÁGICO", icono: "👞", precio: 650,
+                imagen: "imagenes/naolinco.webp",
+                descripcion: "Descubre sus talleres artesanales, miradores y cocina tradicional.",
+                rutas: [["Talleres de artesanía y piel", 300], ["Miradores y cascada", 350], ["Recorrido gastronómico", 280]]
+            },
+            {
+                id: "la-antigua", nombre: "La Antigua", region: "RUTA HISTÓRICA", icono: "🏛️", precio: 600,
+                imagen: "imagenes/la%20antigua.webp",
+                descripcion: "Visita sitios históricos junto al río y disfruta un tranquilo paseo entre naturaleza.",
+                rutas: [["Casa de Hernán Cortés", 200], ["Puente colgante y río", 250], ["Centro histórico", 180]]
+            },
+            {
+                id: "zozocolco", nombre: "Zozocolco", region: "SIERRA DEL TOTONACAPAN", icono: "⛰️", precio: 880,
+                imagen: "imagenes/zozocolca.webp",
+                descripcion: "Recorre un pueblo serrano de calles empedradas, cascadas y tradiciones totonacas.",
+                rutas: [["Centro y parroquia de San Miguel", 250], ["Pozas y cascadas", 400], ["Taller de artesanía local", 280]]
+            },
+            {
+                id: "cempoala", nombre: "Cempoala", region: "ARQUEOLOGÍA Y CULTURA", icono: "🧱", precio: 680,
+                imagen: "imagenes/cempoala.webp",
+                descripcion: "Explora una antigua ciudad totonaca y conoce sus plazas y templos ceremoniales.",
+                rutas: [["Zona arqueológica de Cempoala", 350], ["Museo de sitio", 180], ["Pueblos y sabores locales", 250]]
+            },
+            {
+                id: "tuxpan", nombre: "Tuxpan", region: "PLAYAS DEL NORTE", icono: "⛵", precio: 850,
+                imagen: "imagenes/tuxpan.jpg",
+                descripcion: "Disfruta playas amplias, recorridos junto al río y la cocina de la costa norte.",
+                rutas: [["Playa y arrecifes", 450], ["Paseo por el río Tuxpan", 350], ["Centro y gastronomía", 250]]
+            }
+        ];
+
+        const formatoMoneda = new Intl.NumberFormat("es-MX", {
+            style: "currency",
+            currency: "MXN",
+            maximumFractionDigits: 0
+        });
+        const fechaLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+            .toISOString()
+            .slice(0, 10);
+        const destinosGrid = root.querySelector("#destinos-grid");
+        const solicitud = root.querySelector("#solicitud-destino");
+        const formulario = root.querySelector("#formulario-destino");
+        const rutasDisponibles = root.querySelector("#rutas-disponibles");
+        const personasInput = root.querySelector("#personas-destino");
+        const diasInput = root.querySelector("#dias-destino");
+        const hotelSelect = root.querySelector("#hotel");
+        const transporteSelect = root.querySelector("#transporte");
+        const fechaInput = root.querySelector("#fecha-viaje");
+        const detallePrecio = root.querySelector("#detalle-precio");
+        const precioTotal = root.querySelector("#precio-total");
+        const mensajeExito = root.querySelector("#mensaje-exito-destino");
+        const enlaceCorreo = root.querySelector("#enlace-correo-destino");
+        let destinoSeleccionado;
+        const parametrosViaje = new URLSearchParams(window.location.search);
+        const promocionSolicitada = parametrosViaje.get("promocion");
+        const destinoSolicitado = parametrosViaje.get("destino");
+        const descuentoPromocional = (precio) => Math.round(precio * 0.85);
+
+        destinosGrid.innerHTML = destinos.map((destino) => `
+            <article class="paquete-card destino-card">
+                <div class="destino-card-foto">
+                    <img class="paquete-imagen" src="${destino.imagen}" alt="${destino.nombre}" loading="lazy">
+                    ${destino.id === "veracruz" ? '<span class="destino-card-insignia">Popular</span>' : ""}
+                    <span class="destino-card-rutas">${destino.rutas.length} rutas</span>
+                </div>
+                <div class="destino-card-contenido">
+                    <p class="paquete-region">${destino.region}</p>
+                    <h2>${destino.nombre}</h2>
+                    <p class="destino-card-descripcion">${destino.descripcion}</p>
+                    <div class="destino-card-precio">
+                        <span>◷ Desde 1 día</span>
+                        <strong>Desde ${formatoMoneda.format(destino.precio)} <small>MXN / día</small></strong>
+                    </div>
+                    <button class="boton boton-paquete boton-destino" type="button" data-destino="${destino.id}">
+                        <span aria-hidden="true">⌖</span> Explorar destino
+                    </button>
+                </div>
+            </article>
+        `).join("");
+
+        function actualizarPrecio() {
+            if (!destinoSeleccionado) return;
+
+            const cantidadPersonas = Number(personasInput.value) || 0;
+            const cantidadDias = Number(diasInput.value) || 0;
+            const noches = Math.max(cantidadDias - 1, 0);
+            const esPromocion = promocionSolicitada === destinoSeleccionado.id;
+            const precioDestino = esPromocion ? descuentoPromocional(destinoSeleccionado.precio) : destinoSeleccionado.precio;
+            const precioHotelSeleccionado = Number(hotelSelect.value);
+            const precioTransporteSeleccionado = Number(transporteSelect.value);
+            const precioHotel = esPromocion ? descuentoPromocional(precioHotelSeleccionado) : precioHotelSeleccionado;
+            const precioTransporte = esPromocion ? descuentoPromocional(precioTransporteSeleccionado) : precioTransporteSeleccionado;
+            const costoBase = precioDestino * cantidadDias * cantidadPersonas;
+            const costoHotel = precioHotel * noches * cantidadPersonas;
+            const costoTransporte = precioTransporte * cantidadPersonas;
+            const costoRutas = [...rutasDisponibles.querySelectorAll("input:checked")]
+                .reduce((total, ruta) => total + Number(ruta.value), 0) * cantidadPersonas;
+            const total = costoBase + costoHotel + costoTransporte + costoRutas;
+            const ahorro = (destinoSeleccionado.precio - precioDestino) * cantidadDias * cantidadPersonas
+                + (precioHotelSeleccionado - precioHotel) * noches * cantidadPersonas
+                + (precioTransporteSeleccionado - precioTransporte) * cantidadPersonas;
+
+            detallePrecio.textContent = `Destino: ${formatoMoneda.format(costoBase)} · Hotel: ${formatoMoneda.format(costoHotel)} · Transporte: ${formatoMoneda.format(costoTransporte)} · Rutas: ${formatoMoneda.format(costoRutas)}${esPromocion ? ` · Ahorro del 15%: ${formatoMoneda.format(ahorro)}` : ""}`;
+            precioTotal.textContent = formatoMoneda.format(total);
+        }
+
+        destinosGrid.addEventListener("click", (evento) => {
+            const boton = evento.target.closest("[data-destino]");
+            if (!boton) return;
+
+            destinoSeleccionado = destinos.find((destino) => destino.id === boton.dataset.destino);
+            root.querySelector("#descripcion-solicitud").textContent = `Personaliza tu viaje a ${destinoSeleccionado.nombre}. El precio normal es ${formatoMoneda.format(destinoSeleccionado.precio)} por persona y día.`;
+            if (promocionSolicitada === destinoSeleccionado.id) {
+                root.querySelector("#descripcion-solicitud").textContent += " Promoción aplicada: 15% de descuento en destino, hotel y transporte.";
+                root.querySelector("#descripcion-solicitud").classList.add("promocion-aplicada");
+            } else {
+                root.querySelector("#descripcion-solicitud").classList.remove("promocion-aplicada");
+            }
+            rutasDisponibles.innerHTML = destinoSeleccionado.rutas.map(([nombre, precio], indice) => `
+                <label class="ruta-opcion" for="ruta-${indice}">
+                    <input id="ruta-${indice}" name="rutas" type="checkbox" value="${precio}">
+                    <span>${nombre} <strong>+${formatoMoneda.format(precio)} por persona</strong></span>
+                </label>
+            `).join("");
+            solicitud.hidden = false;
+            mensajeExito.hidden = true;
+            enlaceCorreo.hidden = true;
+            formulario.reset();
+            personasInput.value = "2";
+            diasInput.value = "2";
+            if (promocionSolicitada === destinoSeleccionado.id) {
+                hotelSelect.value = "850";
+                transporteSelect.value = "350";
+            }
+            fechaInput.min = fechaLocal;
+            actualizarPrecio();
+            solicitud.scrollIntoView({ behavior: "smooth", block: "start" });
+            personasInput.focus({ preventScroll: true });
+        });
+
+        [personasInput, diasInput, hotelSelect, transporteSelect].forEach((campo) => {
+            campo.addEventListener("input", actualizarPrecio);
+            campo.addEventListener("change", actualizarPrecio);
+        });
+        rutasDisponibles.addEventListener("change", actualizarPrecio);
+        formulario.addEventListener("input", () => {
+            mensajeExito.hidden = true;
+            enlaceCorreo.hidden = true;
+        });
+        formulario.addEventListener("change", () => {
+            mensajeExito.hidden = true;
+            enlaceCorreo.hidden = true;
+        });
+
+        const destinoInicial = destinoSolicitado || promocionSolicitada;
+        if (destinoInicial) {
+            const botonDestino = [...destinosGrid.querySelectorAll("[data-destino]")]
+                .find((boton) => boton.dataset.destino === destinoInicial);
+            if (botonDestino) {
+                botonDestino.click();
+
+                const personasSolicitadas = Number(parametrosViaje.get("personas"));
+                const diasSolicitados = Number(parametrosViaje.get("dias"));
+                if (Number.isInteger(personasSolicitadas) && personasSolicitadas >= 1 && personasSolicitadas <= 30) {
+                    personasInput.value = String(personasSolicitadas);
+                }
+                if (Number.isInteger(diasSolicitados) && diasSolicitados >= 1 && diasSolicitados <= 30) {
+                    diasInput.value = String(diasSolicitados);
+                }
+
+                const fechaSolicitada = parametrosViaje.get("fecha");
+                if (fechaSolicitada && fechaSolicitada >= fechaLocal) {
+                    fechaInput.value = fechaSolicitada;
+                }
+                actualizarPrecio();
+            }
+        }
+
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            if (!destinoSeleccionado || !formulario.reportValidity()) return;
+
+            const datos = new FormData(formulario);
+            const nombre = String(datos.get("nombre")).trim();
+            const correo = String(datos.get("correo")).trim();
+            const fecha = fechaInput.value;
+            const total = precioTotal.textContent;
+            const rutas = [...rutasDisponibles.querySelectorAll("input:checked")]
+                .map((ruta) => ruta.parentElement.textContent.trim())
+                .join(", ") || "Sin rutas adicionales";
+            const cuerpo = encodeURIComponent(
+                `Hola, quiero solicitar este viaje:\n\nDestino: ${destinoSeleccionado.nombre}\nFecha: ${fecha}\nPersonas: ${personasInput.value}\nDías: ${diasInput.value}\nHotel por persona y noche: ${formatoMoneda.format(Number(hotelSelect.value))}\nTransporte por persona: ${formatoMoneda.format(Number(transporteSelect.value))}\nRutas: ${rutas}\nTotal estimado: ${total}\nNombre: ${nombre}\nCorreo: ${correo}\n\nEntiendo que el precio y la disponibilidad deben ser confirmados por la agencia y que esta solicitud no realiza ningún pago.`
+            );
+
+            mensajeExito.textContent = `¡Gracias, ${nombre}! Tu solicitud para ${destinoSeleccionado.nombre} está lista. Usa el botón para abrir WhatsApp y enviarla; no se realizó ningún pago.`;
+            mensajeExito.hidden = false;
+            enlaceCorreo.href = `https://wa.me/529221047256?text=${cuerpo}`;
+            enlaceCorreo.hidden = false;
+            enlaceCorreo.focus();
+        });
+
+    }
+}
+
+{
+    const root = document.querySelector('#paquetes');
+    if (root) {
+const botonesPaquete = root.querySelectorAll(".boton-paquete");
+const formulario = root.querySelector("#formulario-paquete");
+const selectorPaquete = root.querySelector("#paquete");
+const personasInput = root.querySelector("#personas-paquete");
+const fechaViaje = root.querySelector("#fecha");
+const detallePaquete = root.querySelector("#detalle-paquete");
+const precioPaquete = root.querySelector("#precio-paquete");
+const mensajeExito = root.querySelector("#mensaje-exito-paquete");
+const enlaceCorreo = root.querySelector("#enlace-correo-paquete");
+const formatoMoneda = new Intl.NumberFormat("es-MX", {
+    style: "currency",
+    currency: "MXN",
+    maximumFractionDigits: 0
+});
+const fechaLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+
+fechaViaje.min = fechaLocal;
+
+function actualizarResumen() {
+    const paquete = selectorPaquete.selectedOptions[0];
+    const precioPorPersona = Number(paquete.dataset.precio) || 0;
+    const duracion = Number(paquete.dataset.dias) || 0;
+    const cantidadPersonas = Number(personasInput.value) || 0;
+    const total = precioPorPersona * cantidadPersonas;
+
+    if (!selectorPaquete.value) {
+        detallePaquete.textContent = "Selecciona un paquete para ver el costo estimado.";
+    } else {
+        detallePaquete.textContent = `${selectorPaquete.value}: ${formatoMoneda.format(precioPorPersona)} por persona · ${duracion} días · ${cantidadPersonas} ${cantidadPersonas === 1 ? "persona" : "personas"}.`;
+    }
+
+    precioPaquete.textContent = formatoMoneda.format(total);
+}
+
+function ocultarConfirmacion() {
+    mensajeExito.hidden = true;
+    enlaceCorreo.hidden = true;
+}
+
+botonesPaquete.forEach((boton) => {
+    boton.addEventListener("click", () => {
+        selectorPaquete.value = boton.dataset.paquete;
+        actualizarResumen();
+        mensajeExito.hidden = true;
+        enlaceCorreo.hidden = true;
+        root.querySelector("#solicitud-paquete").scrollIntoView({ behavior: "smooth", block: "start" });
+        selectorPaquete.focus({ preventScroll: true });
+    });
+});
+
+[selectorPaquete, personasInput].forEach((campo) => {
+    campo.addEventListener("input", actualizarResumen);
+    campo.addEventListener("change", actualizarResumen);
+});
+formulario.addEventListener("input", ocultarConfirmacion);
+formulario.addEventListener("change", ocultarConfirmacion);
+
+formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    if (!formulario.reportValidity()) return;
+
+    const datos = new FormData(formulario);
+    const nombre = String(datos.get("nombre")).trim();
+    const correo = String(datos.get("correo")).trim();
+    const paquete = selectorPaquete.selectedOptions[0];
+    const precioTotal = Number(paquete.dataset.precio) * Number(datos.get("personas"));
+    const cuerpo = encodeURIComponent(
+        `Hola, quiero solicitar este viaje:\n\nPaquete: ${selectorPaquete.value}\nFecha: ${String(datos.get("fecha"))}\nDuración: ${paquete.dataset.dias} días\nPersonas: ${String(datos.get("personas"))}\nTotal estimado: ${formatoMoneda.format(precioTotal)}\nNombre: ${nombre}\nCorreo: ${correo}\nComentarios: ${String(datos.get("comentarios")).trim()}\n\nEntiendo que el precio y la disponibilidad deben ser confirmados por la agencia y que esta solicitud no realiza ningún pago.`
+    );
+
+    mensajeExito.textContent = `¡Gracias, ${nombre}! Tu solicitud para ${selectorPaquete.value} está lista. Usa el botón para abrir WhatsApp y enviarla; no se realizó ningún pago.`;
+    mensajeExito.hidden = false;
+    enlaceCorreo.href = `https://wa.me/529221047256?text=${cuerpo}`;
+    enlaceCorreo.hidden = false;
+    enlaceCorreo.focus();
+});
+
+actualizarResumen();
+
+    }
+}
+
+{
+    const root = document.querySelector('#promociones');
+    if (root) {
+const destinos = [
+            { id: "veracruz", nombre: "Veracruz y Boca del Río", region: "COSTA DEL GOLFO", icono: "🌊", precio: 950, imagen: "imagenes/san%20juam%20de%20ulua.jpg" },
+            { id: "orizaba", nombre: "Orizaba", region: "ALTAS MONTAÑAS", icono: "🏔️", precio: 800, imagen: "imagenes/pico%20de%20orizaba.jpg" },
+            { id: "jalcomulco", nombre: "Jalcomulco", region: "AVENTURA Y NATURALEZA", icono: "🌿", precio: 1100, imagen: "imagenes/jalcomulco.jpg" },
+            { id: "coatepec", nombre: "Coatepec y Xico", region: "CULTURA Y CAFÉ", icono: "☕", precio: 750, imagen: "imagenes/coatepec.jpg" },
+            { id: "costa-esmeralda", nombre: "Costa Esmeralda", region: "COSTA ESMERALDA", icono: "🦀", precio: 850, imagen: "imagenes/costa%20esmeralda.jpg" },
+            { id: "papantla", nombre: "Papantla y El Tajín", region: "RUTA DEL TOTONACAPAN", icono: "🗿", precio: 900, imagen: "imagenes/tajin.webp" },
+            { id: "catemaco", nombre: "Catemaco y Los Tuxtlas", region: "LAGUNAS Y SELVA", icono: "🌳", precio: 1050, imagen: "imagenes/catemaco.jpg" },
+            { id: "tlacotalpan", nombre: "Tlacotalpan", region: "PATRIMONIO Y TRADICIÓN", icono: "🎨", precio: 780, imagen: "imagenes/tlacopan.webp" },
+            { id: "cordoba", nombre: "Córdoba", region: "HISTORIA Y MONTAÑA", icono: "🌺", precio: 700, imagen: "imagenes/cordoba.jpg" },
+            { id: "naolinco", nombre: "Naolinco", region: "PUEBLO MÁGICO", icono: "👞", precio: 650, imagen: "imagenes/naolinco.webp" },
+            { id: "la-antigua", nombre: "La Antigua", region: "RUTA HISTÓRICA", icono: "🏛️", precio: 600, imagen: "imagenes/la%20antigua.webp" },
+            { id: "zozocolco", nombre: "Zozocolco", region: "SIERRA DEL TOTONACAPAN", icono: "⛰️", precio: 880, imagen: "imagenes/zozocolca.webp" },
+            { id: "cempoala", nombre: "Cempoala", region: "ARQUEOLOGÍA Y CULTURA", icono: "🧱", precio: 680, imagen: "imagenes/cempoala.webp" },
+            { id: "tuxpan", nombre: "Tuxpan", region: "PLAYAS DEL NORTE", icono: "⛵", precio: 850, imagen: "imagenes/tuxpan.jpg" }
+        ];
+
+        const descuento = (precio) => Math.round(precio * 0.85);
+        const formatoMoneda = new Intl.NumberFormat("es-MX", {
+            style: "currency",
+            currency: "MXN",
+            maximumFractionDigits: 0
+        });
+        const hotelPorNoche = 850;
+        const autobusPorPersona = 350;
+        const promocionesGrid = root.querySelector("#promociones-grid");
+
+        promocionesGrid.innerHTML = destinos.map((destino) => {
+            const destinoConDescuento = descuento(destino.precio);
+            const hotelConDescuento = descuento(hotelPorNoche);
+            const autobusConDescuento = descuento(autobusPorPersona);
+            const totalAnterior = (destino.precio * 2) + hotelPorNoche + autobusPorPersona;
+            const totalOferta = (destinoConDescuento * 2) + hotelConDescuento + autobusConDescuento;
+
+            return `
+                <article class="paquete-card oferta-card">
+                    <span class="oferta-etiqueta">15% de descuento</span>
+                    <img class="paquete-imagen" src="${destino.imagen}" alt="${destino.nombre}" loading="lazy">
+                    <div class="paquete-icono">${destino.icono}</div>
+                    <p class="paquete-region">${destino.region}</p>
+                    <h2>${destino.nombre}</h2>
+                    <div class="oferta-precios">
+                        <span>Destino por persona y día: <strong>${formatoMoneda.format(destinoConDescuento)}</strong> <span class="precio-anterior">${formatoMoneda.format(destino.precio)}</span></span>
+                        <span>Hotel por persona y noche: <strong>${formatoMoneda.format(hotelConDescuento)}</strong> <span class="precio-anterior">${formatoMoneda.format(hotelPorNoche)}</span></span>
+                        <span>Autobús por persona: <strong>${formatoMoneda.format(autobusConDescuento)}</strong> <span class="precio-anterior">${formatoMoneda.format(autobusPorPersona)}</span></span>
+                        <span class="oferta-total">Total por persona · 2 días y 1 noche:
+                            <strong>${formatoMoneda.format(totalOferta)}</strong>
+                            <span class="precio-anterior">Antes ${formatoMoneda.format(totalAnterior)}</span>
+                        </span>
+                    </div>
+                    <a class="boton boton-paquete boton-principal" href="?promocion=${destino.id}#destinos-grid">Solicitar con promoción</a>
+                </article>
+            `;
+        }).join("");
+
+    }
+}
+
+{
+    const root = document.querySelector('#galeria');
+    if (root) {
+const destinos = [
+            ["veracruz", "Veracruz y Boca del Río", "COSTA DEL GOLFO", "imagenes/veracruz%20y%20boca%20del%20rio.jpg", "Disfruta el malecón, las playas y la gastronomía jarocha."],
+            ["orizaba", "Orizaba", "ALTAS MONTAÑAS", "1464822759023-fed622ff2c3b", "Recorre sus calles históricas y disfruta los paisajes de montaña."],
+            ["jalcomulco", "Jalcomulco", "AVENTURA Y NATURALEZA", "1432405972618-c60b0225b8f9", "Vive la aventura del rafting y el senderismo en un entorno natural."],
+            ["coatepec", "Coatepec y Xico", "CULTURA Y CAFÉ", "imagenes/coatepec1.jpg", "Conoce fincas cafetaleras y pueblos llenos de historia."],
+            ["costa-esmeralda", "Costa Esmeralda", "COSTA ESMERALDA", "1510414842594-a61c69b5ae57", "Relájate en playas tranquilas y recorre sus manglares."],
+            ["papantla", "Papantla y El Tajín", "RUTA DEL TOTONACAPAN", "1548013146-72479768bada", "Descubre El Tajín y las tradiciones de la cultura totonaca."],
+            ["catemaco", "Catemaco y Los Tuxtlas", "LAGUNAS Y SELVA", "1448375240586-882707db888b", "Explora la laguna, la selva y los paisajes de Los Tuxtlas."],
+            ["tlacotalpan", "Tlacotalpan", "PATRIMONIO Y TRADICIÓN", "imagenes/tlacoltapan1.jpg", "Pasea por calles coloridas junto al río Papaloapan."],
+            ["cordoba", "Córdoba", "HISTORIA Y MONTAÑA", "1513635269975-59663e0ac1ad", "Conoce sus portales, su historia y la zona cafetalera."],
+            ["naolinco", "Naolinco", "PUEBLO MÁGICO", "1519608487953-e999c86e7455", "Descubre talleres artesanales, miradores y cocina tradicional."],
+            ["la-antigua", "La Antigua", "RUTA HISTÓRICA", "imagenes/la%20antigua1.webp", "Visita sitios históricos junto al río y disfruta la naturaleza."],
+            ["zozocolco", "Zozocolco", "SIERRA DEL TOTONACAPAN", "1470770841072-f978cf4d019e", "Recorre sus calles serranas, cascadas y tradiciones."],
+            ["cempoala", "Cempoala", "ARQUEOLOGÍA Y CULTURA", "1603565816030-6b389eeb23cb", "Explora una antigua ciudad totonaca y sus templos."],
+            ["tuxpan", "Tuxpan", "PLAYAS DEL NORTE", "imagenes/tuxpan1.webp", "Disfruta sus playas, el río y la cocina de la costa norte."]
+        ].map(([id, nombre, region, foto, descripcion]) => ({ id, nombre, region, foto, descripcion }));
+
+        const urlFoto = (foto, variacion = "") =>
+            foto.startsWith("imagenes/")
+                ? foto
+                : `https://images.unsplash.com/photo-${foto}?q=80&w=1000&auto=format&fit=crop${variacion}`;
+        const lista = root.querySelector("#lista-destinos");
+        const detalle = root.querySelector("#detalle-destino");
+        const encabezado = root.querySelector("#encabezado-galeria");
+        const destinoId = new URLSearchParams(window.location.search).get("destino");
+
+        function mostrarListado() {
+            lista.hidden = false;
+            detalle.hidden = true;
+            lista.innerHTML = destinos.map((destino) => `
+                <a class="galeria-destino-card" href="?destino=${destino.id}#galeria">
+                    <img src="${urlFoto(destino.foto)}" alt="Paisaje de ${destino.nombre}" loading="lazy">
+                    <span class="paquete-region">${destino.region}</span>
+                    <h2>${destino.nombre}</h2>
+                    <p>${destino.descripcion}</p>
+                    <span class="enlace-galeria">Ver fotos →</span>
+                </a>
+            `).join("");
+        }
+
+        function mostrarDetalle(destino) {
+            lista.hidden = true;
+            detalle.hidden = false;
+            encabezado.querySelector("h1").textContent = destino.nombre;
+            encabezado.querySelector("p:last-child").textContent = `Fotografías y paisajes de ${destino.nombre}.`;
+            const fotosLocales = {
+                veracruz: ["imagen1.webp", "imagen2.webp", "imagen3.webp", "imagen4.webp"],
+                orizaba: ["imagen5.jpg", "imagen6.jpg", "imagen7.jpg", "imagen8.webp"],
+                jalcomulco: ["imagen9.jpg", "imagen10.jpg", "imagen11.webp", "imagen12.webp"],
+                coatepec: ["imagen13.webp", "imagen14.jpg", "imagen15.webp", "imagen16.webp"]
+            };
+            const fotos = fotosLocales[destino.id]
+                ? fotosLocales[destino.id].map((nombre) => `imagenes/${nombre}`)
+                : [0, 1, 2, 3].map((indice) =>
+                    urlFoto(destino.foto, `&ixlib=rb-4.1.0&sat=${indice * 15}`));
+            detalle.innerHTML = `
+                <a class="volver-galeria" href="?seccion=galeria#galeria">← Ir a galería</a>
+                <p class="etiqueta">${destino.region}</p>
+                <div class="galeria-fotos">
+                    ${fotos.map((foto, indice) => `
+                        <figure>
+                            <img src="${foto}"
+                                alt="${destino.nombre}, fotografía ${indice + 1}" loading="lazy">
+                        </figure>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        const destino = destinos.find((item) => item.id === destinoId);
+        destino ? mostrarDetalle(destino) : mostrarListado();
+
+    }
+}
+
+{
+    const root = document.querySelector('#registro');
+    if (root) {
+const formularioRegistro = root.querySelector("#formulario-registro");
+        const estadoRegistro = root.querySelector("#estado-registro");
+        const contenidoRegistro = root.querySelector("#contenido-registro");
+        const registroPerfil = root.querySelector("#registro-perfil");
+        const registroAvatar = root.querySelector("#registro-avatar");
+        const registroPanel = root.querySelector("#registro-panel");
+        const selectorFoto = root.querySelector("#registro-archivo");
+        const estadoFoto = root.querySelector("#estado-foto");
+        const fotosPredeterminadas = [
+            "imagenes/perfil-1.svg",
+            "imagenes/perfil-2.svg",
+            "imagenes/perfil-3.svg"
+        ];
+
+        function mostrarPerfil(usuario, abrirPanel = false) {
+            root.querySelector("#registro-nombre").textContent = usuario.nombre;
+            root.querySelector("#registro-email").textContent = usuario.email;
+            if (typeof usuario.foto === "string" &&
+                (usuario.foto.startsWith("data:image/") || fotosPredeterminadas.includes(usuario.foto))) {
+                const imagen = document.createElement("img");
+                imagen.src = usuario.foto;
+                imagen.alt = "Foto de perfil";
+                registroAvatar.replaceChildren(imagen);
+            }
+            contenidoRegistro.hidden = true;
+            registroPerfil.hidden = false;
+            registroPanel.hidden = !abrirPanel;
+            registroAvatar.setAttribute("aria-expanded", String(abrirPanel));
+        }
+
+        function guardarFoto(archivo) {
+            estadoFoto.hidden = true;
+            if (!archivo.type.startsWith("image/")) {
+                estadoFoto.textContent = "Selecciona un archivo de imagen.";
+                estadoFoto.hidden = false;
+                selectorFoto.value = "";
+                return;
+            }
+
+            const lector = new FileReader();
+            lector.addEventListener("load", () => {
+                const imagen = new Image();
+                imagen.addEventListener("load", () => {
+                    const lienzo = document.createElement("canvas");
+                    const escala = Math.min(1, 512 / Math.max(imagen.width, imagen.height));
+                    lienzo.width = Math.round(imagen.width * escala);
+                    lienzo.height = Math.round(imagen.height * escala);
+                    const contexto = lienzo.getContext("2d");
+                    if (!contexto) {
+                        estadoFoto.textContent = "No se pudo procesar la imagen seleccionada.";
+                        estadoFoto.hidden = false;
+                        return;
+                    }
+                    contexto.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+
+                    try {
+                        const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+                        if (!usuario || typeof usuario.nombre !== "string" || typeof usuario.email !== "string") {
+                            throw new Error("No se encontró un perfil válido.");
+                        }
+                        usuario.foto = lienzo.toDataURL("image/jpeg", 0.82);
+                        localStorage.setItem("perfilUsuario", JSON.stringify(usuario));
+                        mostrarPerfil(usuario, true);
+                    } catch (error) {
+                        estadoFoto.textContent = "No se pudo guardar la foto. Revisa el almacenamiento del navegador.";
+                        estadoFoto.hidden = false;
+                    }
+                });
+                imagen.addEventListener("error", () => {
+                    estadoFoto.textContent = "No se pudo abrir la imagen seleccionada.";
+                    estadoFoto.hidden = false;
+                });
+                imagen.src = lector.result;
+            });
+            lector.addEventListener("error", () => {
+                estadoFoto.textContent = "No se pudo leer la imagen seleccionada.";
+                estadoFoto.hidden = false;
+            });
+            lector.readAsDataURL(archivo);
+        }
+
+        try {
+            const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+            if (usuario && typeof usuario.nombre === "string" && typeof usuario.email === "string") {
+                mostrarPerfil(usuario);
+            }
+        } catch (error) {
+            estadoRegistro.textContent = "No se pudo cargar el perfil guardado en este navegador.";
+            estadoRegistro.hidden = false;
+        }
+
+        registroAvatar.addEventListener("click", () => {
+            registroPanel.hidden = !registroPanel.hidden;
+            registroAvatar.setAttribute("aria-expanded", String(!registroPanel.hidden));
+        });
+        root.querySelector("#registro-cambiar-foto").addEventListener("click", () => selectorFoto.click());
+        root.querySelectorAll(".registro-avatar-predeterminado").forEach((boton) => {
+            boton.addEventListener("click", () => {
+                try {
+                    const usuario = JSON.parse(localStorage.getItem("perfilUsuario") || "null");
+                    if (!usuario || typeof usuario.nombre !== "string" || typeof usuario.email !== "string") {
+                        throw new Error("No se encontró un perfil válido.");
+                    }
+                    usuario.foto = boton.dataset.foto;
+                    localStorage.setItem("perfilUsuario", JSON.stringify(usuario));
+                    mostrarPerfil(usuario, true);
+                    estadoFoto.hidden = true;
+                } catch (error) {
+                    estadoFoto.textContent = "No se pudo guardar la foto de perfil.";
+                    estadoFoto.hidden = false;
+                }
+            });
+        });
+        selectorFoto.addEventListener("change", () => {
+            const archivo = selectorFoto.files[0];
+            if (archivo) guardarFoto(archivo);
+            selectorFoto.value = "";
+        });
+        document.addEventListener("click", (evento) => {
+            if (!registroPerfil.contains(evento.target)) {
+                registroPanel.hidden = true;
+                registroAvatar.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                registroPanel.hidden = true;
+                registroAvatar.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        formularioRegistro.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            if (!formularioRegistro.reportValidity()) return;
+
+            const nombre = formularioRegistro.elements.nombre.value.trim();
+            const email = formularioRegistro.elements.email.value.trim();
+            if (!nombre) {
+                formularioRegistro.elements.nombre.setCustomValidity("Escribe tu nombre.");
+                formularioRegistro.elements.nombre.reportValidity();
+                formularioRegistro.elements.nombre.addEventListener("input", () => {
+                    formularioRegistro.elements.nombre.setCustomValidity("");
+                }, { once: true });
+                return;
+            }
+
+            try {
+                const usuario = { nombre, email, foto: fotosPredeterminadas[0] };
+                localStorage.setItem("perfilUsuario", JSON.stringify(usuario));
+                window.location.hash = "inicio"; window.dispatchEvent(new Event("perfil-actualizado"));
+            } catch (error) {
+                estadoRegistro.textContent = "No se pudo guardar el registro en este navegador. Revisa la configuración de almacenamiento e inténtalo de nuevo.";
+                estadoRegistro.hidden = false;
+            }
+        });
+
+    }
+}
+
+{
+    const root = document.querySelector('#resenas');
+    if (root) {
+const opcionesPorCategoria = {
+            Experiencias: [
+                "Playas y mar",
+                "Naturaleza y aventura",
+                "Cultura e historia",
+                "Gastronomía y entretenimiento",
+                "Otro aspecto"
+            ],
+            Paquetes: [
+                "Escapada Jarocha",
+                "Orizaba Mágica",
+                "Aventura en Jalcomulco",
+                "Coatepec Cafetalero",
+                "Sol y playa",
+                "Raíces de Veracruz",
+                "Otro paquete"
+            ],
+            Promociones: [
+                "Veracruz y Boca del Río",
+                "Orizaba",
+                "Jalcomulco",
+                "Coatepec y Xico",
+                "Costa Esmeralda",
+                "Papantla y El Tajín",
+                "Catemaco y Los Tuxtlas",
+                "Tlacotalpan",
+                "Córdoba",
+                "Naolinco",
+                "La Antigua",
+                "Zozocolco",
+                "Cempoala",
+                "Tuxpan",
+                "Otro aspecto"
+            ],
+            Destinos: [
+                "Veracruz y Boca del Río",
+                "Orizaba",
+                "Jalcomulco",
+                "Coatepec y Xico",
+                "Costa Esmeralda",
+                "Papantla y El Tajín",
+                "Catemaco y Los Tuxtlas",
+                "Tlacotalpan",
+                "Córdoba",
+                "Naolinco",
+                "La Antigua",
+                "Zozocolco",
+                "Cempoala",
+                "Tuxpan",
+                "Otro destino"
+            ]
+        };
+
+        const formulario = root.querySelector("#formulario-resena");
+        const selectorCategoria = root.querySelector("#categoria-resena");
+        const selectorElemento = root.querySelector("#elemento-resena");
+        const contenedorResenas = root.querySelector("#resenas-guardadas");
+        const mensajeEstado = root.querySelector("#estado-resena");
+        const avisoSinResenas = root.querySelector("#sin-resenas");
+
+        function mostrarEstado(mensaje, esError) {
+            mensajeEstado.textContent = mensaje;
+            mensajeEstado.classList.toggle("estado-resena-error", esError);
+        }
+
+        function actualizarOpciones() {
+            const opciones = opcionesPorCategoria[selectorCategoria.value] || [];
+            selectorElemento.replaceChildren();
+            selectorElemento.disabled = opciones.length === 0;
+            selectorElemento.required = opciones.length > 0;
+
+            const instruccion = document.createElement("option");
+            instruccion.value = "";
+            instruccion.textContent = opciones.length ? "Selecciona una opción" : "Primero selecciona una categoría";
+            selectorElemento.append(instruccion);
+
+            opciones.forEach((opcion) => {
+                const elemento = document.createElement("option");
+                elemento.value = opcion;
+                elemento.textContent = opcion;
+                selectorElemento.append(elemento);
+            });
+        }
+
+        async function leerResenas() {
+            const resenas = JSON.parse(localStorage.getItem("resenasViajando") || "[]");
+            if (!Array.isArray(resenas)) throw new Error("No se pudieron leer las reseñas guardadas.");
+            return resenas;
+        }
+
+        function mostrarResenas(resenas) {
+            contenedorResenas.replaceChildren();
+            avisoSinResenas.hidden = resenas.length > 0;
+
+            resenas.forEach((resena) => {
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "resena-card";
+
+                const encabezado = document.createElement("div");
+                encabezado.className = "resena-encabezado";
+
+                const nombre = document.createElement("h3");
+                nombre.textContent = resena.nombre || "Viajero/a";
+
+                const estrellas = document.createElement("p");
+                estrellas.className = "resena-estrellas";
+                estrellas.setAttribute("aria-label", `${resena.calificacion} de 5 estrellas`);
+                estrellas.textContent = `${"★".repeat(resena.calificacion)}${"☆".repeat(5 - resena.calificacion)}`;
+
+                const tema = document.createElement("p");
+                tema.className = "resena-tema";
+                tema.textContent = `${resena.categoria} · ${resena.elemento}`;
+
+                const comentario = document.createElement("p");
+                comentario.className = "resena-comentario";
+                comentario.textContent = resena.comentario;
+
+                const fecha = document.createElement("time");
+                fecha.className = "resena-fecha";
+                fecha.dateTime = resena.fecha;
+                fecha.textContent = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" }).format(new Date(resena.fecha));
+
+                encabezado.append(nombre, estrellas);
+                tarjeta.append(encabezado, tema, comentario, fecha);
+                contenedorResenas.append(tarjeta);
+            });
+        }
+
+        selectorCategoria.addEventListener("change", actualizarOpciones);
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+            mostrarEstado("", false);
+
+            const datos = new FormData(formulario);
+            const calificacion = Number(datos.get("calificacion"));
+            const nuevaResena = {
+                nombre: String(datos.get("nombre")).trim(),
+                calificacion,
+                categoria: String(datos.get("categoria")),
+                elemento: String(datos.get("elemento")),
+                comentario: String(datos.get("comentario")).trim(),
+                fecha: new Date().toISOString()
+            };
+
+            if (!Number.isInteger(calificacion) || calificacion < 1 || calificacion > 5) {
+                mostrarEstado("Selecciona una calificación de 1 a 5 estrellas.", true);
+                return;
+            }
+
+            try {
+                const resenasGuardadas = await leerResenas(); resenasGuardadas.unshift(nuevaResena); localStorage.setItem("resenasViajando", JSON.stringify(resenasGuardadas));
+                const resenas = await leerResenas();
+                mostrarResenas(resenas);
+                formulario.reset();
+                actualizarOpciones();
+                mostrarEstado("¡Gracias! Tu reseña se guardó correctamente.", false);
+            } catch (error) {
+                console.error("No fue posible guardar o leer las reseñas.", error);
+                mostrarEstado(error.message, true);
+            }
+        });
+
+        leerResenas().then(mostrarResenas).catch((error) => {
+            console.error("No fue posible cargar las reseñas guardadas.", error);
+            mostrarEstado(error.message, true);
+        });
+
+    }
+}
+
+{
+    const inicio = document.querySelector(".home-main");
+    const pieInicio = document.querySelector(".pie-inicio");
+    const paginas = [...document.querySelectorAll(".seccion-pagina")];
+    const enlacesMenu = document.querySelectorAll(".menu a[href^='#']");
+
+    function mostrarPagina(desplazar = false) {
+        const destino = document.getElementById(window.location.hash.slice(1));
+        const paginaActiva = destino && destino.closest(".seccion-pagina");
+        const idActivo = paginaActiva ? paginaActiva.id : "inicio";
+
+        paginas.forEach((pagina) => {
+            pagina.hidden = pagina !== paginaActiva;
+        });
+        inicio.hidden = Boolean(paginaActiva);
+        pieInicio.hidden = Boolean(paginaActiva);
+
+        enlacesMenu.forEach((enlace) => {
+            const enlaceDestino = document.getElementById(enlace.hash.slice(1));
+            const paginaEnlace = enlaceDestino && enlaceDestino.closest(".seccion-pagina");
+            const idEnlace = paginaEnlace ? paginaEnlace.id : "inicio";
+
+            if (idEnlace === idActivo) {
+                enlace.setAttribute("aria-current", "page");
+            } else {
+                enlace.removeAttribute("aria-current");
+            }
+        });
+
+        if (desplazar && destino) {
+            destino.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    mostrarPagina();
+    window.addEventListener("hashchange", () => mostrarPagina(true));
+}</script>
+<style>* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Tahoma, sans-serif; background: #f0f7f9; color: #1a3644; padding: 20px; }
+.encabezado, .principal, footer, .contenedor { width: 90%; max-width: 1200px; margin: 20px auto; }
+.encabezado { padding: 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; background: #fff; border-left: 6px solid #0099cc; box-shadow: 0 4px 15px #00000014; }
+h1 { color: #004080; letter-spacing: 2px; font-size: 32px; }
+.encabezado p { color: #008080; margin-top: 5px; }
+.hero-banner { height: 250px; border-radius: 15px; display: flex; justify-content: center; align-items: center; background: linear-gradient(#00408080, #0099cc66), url("https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1200") center/cover; box-shadow: 0 8px 20px #00000026; }
+.hero-banner h2 { color: white; font-size: 80px; letter-spacing: 12px; text-shadow: 3px 3px 10px #000b; }
+.menu { margin-top: 30px; padding: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; background: #fff; border-radius: 15px; box-shadow: 0 4px 15px #0000000d; }
+.boton { min-height: 65px; border: 2px solid #e0f2f1; border-radius: 10px; background: #f4fbfb; color: #1a3644; font: 600 16px inherit; cursor: pointer; transition: .3s; }
+.boton:hover { background: #0099cc; color: #fff; border-color: #0099cc; transform: translateY(-3px); }
+.boton-principal { min-height: auto; padding: 12px 24px; border: 0; border-radius: 25px; background: linear-gradient(135deg, #0099cc, #006699); color: #fff; }
+.logo { grid-column: 3; grid-row: 2 / span 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; border: 2px dashed #0099cc; border-radius: 12px; background: #e6f7ff; }
+.circulo { width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; font-size: 45px; }
+footer { padding: 25px; text-align: center; border-radius: 12px; background: #002b4d; color: #fff; }
+footer p { margin: 5px; }
+.contenedor { max-width: 900px; }
+.tarjeta { margin: 20px 0; padding: 24px; border-left: 6px solid #0099cc; border-radius: 12px; background: #fff; box-shadow: 0 4px 10px #00000014; }
+.tarjeta h2 { color: #004080; margin-bottom: 10px; }
+.precio { color: #008080; font-size: 24px; font-weight: bold; margin-top: 12px; }
+.volver { display: inline-block; margin-bottom: 20px; padding: 10px 20px; border-radius: 20px; background: #0099cc; color: #fff; text-decoration: none; font-weight: bold; }
+.registro-pagina { max-width: 620px; }
+.registro-intro { margin-bottom: 20px; color: #496672; line-height: 1.6; }
+.formulario-registro { padding: 24px; border-left: 6px solid #0099cc; border-radius: 12px; background: #fff; box-shadow: 0 4px 10px #00000014; }
+.formulario-registro label { margin-top: 16px; }
+.formulario-registro input { display: block; width: 100%; }
+.nota-registro { margin-top: 16px; color: #624a1e; font-size: 14px; line-height: 1.5; }
+.estado-registro { margin-top: 16px; color: #166534; font-weight: 600; line-height: 1.5; }
+main[hidden], .registro-perfil[hidden], .registro-panel[hidden], .registro-archivo[hidden] { display: none; }
+.registro-perfil { position: fixed; top: 24px; right: 24px; z-index: 20; }
+.registro-avatar { width: 52px; height: 52px; display: grid; place-items: center; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: linear-gradient(135deg, #26b0de, #006699); color: #fff; font-size: 25px; cursor: pointer; box-shadow: 0 4px 14px #002b4d40; }
+.registro-avatar img { width: 100%; height: 100%; margin: 0; border-radius: 50%; object-fit: cover; }
+.registro-panel { position: fixed; top: 88px; right: 24px; z-index: 21; width: min(320px, calc(100vw - 32px)); padding: 22px; border: 1px solid #d5e8ed; border-radius: 14px; background: #fff; box-shadow: 0 12px 35px #002b4d30; }
+.registro-panel h2 { margin-bottom: 8px; color: #004080; font-size: 20px; }
+.registro-panel p { margin: 5px 0 16px; color: #496672; overflow-wrap: anywhere; }
+.registro-panel .boton { width: 100%; }
+.registro-panel .volver { margin: 14px 0 0; }
+.registro-panel-error { margin-top: 12px !important; color: #b42318 !important; font-size: 14px; }
+.registro-archivo { display: none !important; }
+.registro-opciones-avatar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+.registro-avatar-predeterminado { display: grid; place-items: center; min-height: 72px; padding: 6px; border: 2px solid transparent; border-radius: 10px; background: #f4fbfb; cursor: pointer; }
+.registro-avatar-predeterminado:hover,
+.registro-avatar-predeterminado:focus-visible { border-color: #0099cc; background: #e6f7ff; }
+.registro-avatar-predeterminado img { width: 58px; height: 58px; margin: 0; border-radius: 50%; object-fit: cover; }
+label, input, textarea { display: block; width: 100%; }
+label { margin-top: 14px; font-weight: bold; }
+input, textarea { margin-top: 6px; padding: 12px; border: 1px solid #b7d8df; border-radius: 8px; font: inherit; }
+textarea { min-height: 120px; resize: vertical; }
+.formulario .boton { width: 100%; margin-top: 18px; }
+select { display: block; width: 100%; margin-top: 6px; padding: 12px; border: 1px solid #b7d8df; border-radius: 8px; background: #fff; color: #1a3644; font: inherit; }
+.titulo-seccion { margin: 10px 0 28px; }
+.titulo-seccion h1 { margin: 5px 0 8px; }
+.titulo-seccion > p:last-child { color: #496672; font-size: 17px; }
+.etiqueta, .paquete-region { color: #008080; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+.paquetes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.paquete-card { display: flex; flex-direction: column; padding: 24px; border-radius: 14px; background: #fff; border-top: 5px solid #0099cc; box-shadow: 0 5px 16px #00000014; }
+img { display: block; width: 100%; max-width: 600px; height: 220px; margin: 0 auto; object-fit: cover; border-radius: 10px; }
+.paquete-imagen, .experiencia-imagen { width: 100%; margin-bottom: 16px; }
+.galeria-destinos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.galeria-destino-card { display: block; padding: 18px; border-radius: 12px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 4px 12px #00000014; }
+.galeria-destino-card img { width: 100%; height: 180px; margin-bottom: 14px; }
+.galeria-fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.galeria-fotos img { width: 100%; height: 240px; }
+.paquete-icono { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 50%; background: #e6f7ff; font-size: 27px; }
+.paquete-card h2 { margin: 7px 0 10px; color: #004080; }
+.paquete-card > p:not(.paquete-region):not(.precio) { min-height: 48px; color: #496672; line-height: 1.5; }
+.incluye { margin: 18px 0 8px; padding-left: 20px; color: #496672; line-height: 1.8; }
+.incluye li::marker { color: #0099cc; }
+.precio { margin-top: auto; padding-top: 15px; }
+.precio span { color: #496672; font-size: 13px; font-weight: 400; }
+.boton-paquete { width: 100%; margin-top: 16px; }
+.solicitud { margin-top: 35px; border-left-color: #008080; }
+.solicitud h2 { margin: 6px 0 8px; }
+.solicitud > p:not(.etiqueta) { color: #496672; line-height: 1.5; }
+.campos-dobles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.boton-enviar { width: 100%; margin-top: 20px; }
+.mensaje-exito { margin-top: 16px; padding: 14px; border-radius: 8px; background: #e5f7ed; color: #166534 !important; font-weight: 600; }
+.resenas-pagina { max-width: 900px; }
+.formulario-resena h2, .lista-resenas > h2 { margin-bottom: 14px; color: #004080; }
+.formulario-resena label span { color: #496672; font-size: 14px; font-weight: 400; }
+.calificacion-resena { margin-top: 18px; border: 0; }
+.calificacion-resena legend { font-weight: 700; }
+.estrellas-opciones { display: flex; flex-direction: row-reverse; justify-content: flex-end; width: fit-content; margin-top: 5px; }
+.estrellas-opciones input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.estrellas-opciones label { width: auto; margin: 0; padding: 0 3px; color: #b7c7cc; font-size: 38px; line-height: 1.2; cursor: pointer; }
+.estrellas-opciones label:hover, .estrellas-opciones label:hover ~ label, .estrellas-opciones input:checked ~ label { color: #f4b400; }
+.estrellas-opciones input:focus-visible + label { outline: 2px solid #004080; outline-offset: 2px; border-radius: 4px; }
+.boton-enviar { min-height: auto; padding: 14px 20px; }
+.estado-resena { margin-top: 14px; color: #166534; font-weight: 600; }
+.estado-resena-error { color: #b42318; }
+.lista-resenas { margin: 34px 0; }
+.sin-resenas { padding: 18px; border-radius: 10px; background: #fff; color: #496672; }
+.resenas-guardadas { display: grid; gap: 16px; }
+.resena-card { padding: 20px; border-left: 5px solid #0099cc; border-radius: 10px; background: #fff; box-shadow: 0 4px 10px #0000000d; }
+.resena-encabezado { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.resena-encabezado h3 { color: #004080; font-size: 18px; }
+.resena-estrellas { flex: none; color: #f4b400; font-size: 21px; letter-spacing: 2px; }
+.resena-tema { margin-top: 8px; color: #008080; font-size: 14px; font-weight: 700; }
+.resena-comentario { margin-top: 10px; color: #496672; line-height: 1.6; overflow-wrap: anywhere; }
+.resena-fecha { display: block; margin-top: 12px; color: #6b7f86; font-size: 13px; }
+@media (max-width: 800px) { .menu { grid-template-columns: 1fr 1fr; } .logo { grid-column: 1 / span 2; grid-row: auto; } .hero-banner h2 { font-size: 45px; letter-spacing: 5px; } }
+@media (max-width: 700px) { .paquetes-grid, .campos-dobles { grid-template-columns: 1fr; } .galeria-destinos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { body { padding: 10px; } .encabezado { flex-direction: column; gap: 15px; text-align: center; } .menu { grid-template-columns: 1fr; padding: 20px; } .logo { grid-column: auto; } .hero-banner { height: 150px; } .hero-banner h2 { font-size: 30px; } h1 { font-size: 24px; } .paquete-card, .solicitud { padding: 18px; } .galeria-destinos, .galeria-fotos { grid-template-columns: 1fr; } .galeria-fotos img { height: 200px; } .resena-encabezado { align-items: flex-start; flex-direction: column; gap: 4px; } }
+
+html { min-height: 100%; background: #e8f5f8; }
+body { position: relative; isolation: isolate; background: transparent; }
+body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background-color: #e8f5f8;
+    background-image:
+        linear-gradient(180deg, rgba(240, 247, 249, .7), rgba(225, 242, 247, .48)),
+        url("imagenes/fondo-hoteles.svg");
+    background-repeat: no-repeat, repeat-x;
+    background-position: center, 0 bottom;
+    background-size: 100% 100%, 800px 520px;
+    animation: hoteles-desplazamiento 48s linear infinite;
+    pointer-events: none;
+}
+@keyframes hoteles-desplazamiento {
+    to { background-position: center, -800px bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+}
+
+.registro-body {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    overflow-x: hidden;
+    padding: 24px 20px 150px;
+    background: transparent;
+}
+.registro-body::before {
+    background-color: #002b4d;
+    background-image:
+        linear-gradient(90deg, rgba(0, 20, 32, .76), rgba(0, 20, 32, .12)),
+        url("imagenes/costa del golfo.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    animation: none;
+}
+.registro-pagina {
+    position: relative;
+    z-index: 2;
+}
+.registro-body .titulo-seccion h1,
+.registro-body .titulo-seccion > p:last-child,
+.registro-body .registro-intro,
+.registro-body .etiqueta {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .55);
+}
+.registro-burbujas {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.registro-burbujas span {
+    position: absolute;
+    bottom: -70px;
+    left: var(--posicion);
+    width: var(--tamano);
+    height: var(--tamano);
+    border: 1px solid rgba(255, 255, 255, .66);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .55), rgba(93, 220, 245, .08) 68%);
+    animation: burbuja-asciende var(--duracion) linear var(--retraso) infinite;
+}
+@keyframes burbuja-asciende {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.7); }
+    12% { opacity: .7; }
+    50% { transform: translate3d(24px, -55vh, 0) scale(1); }
+    88% { opacity: .55; }
+    100% { opacity: 0; transform: translate3d(-18px, -112vh, 0) scale(.82); }
+}
+.ola-fondo {
+    position: fixed;
+    z-index: 1;
+    bottom: -1px;
+    left: 0;
+    width: 200%;
+    height: clamp(110px, 22vh, 220px);
+    fill: rgba(32, 169, 197, .65);
+    pointer-events: none;
+    animation: ola-desplazamiento 12s linear infinite;
+}
+@keyframes ola-desplazamiento {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .registro-burbujas { display: none; }
+    .ola-fondo { animation: none; }
+}
+.burbujas-fondo span:nth-child(1), .registro-burbujas span:nth-child(1) { --posicion: 5%; --tamano: 22px; --duracion: 13s; --retraso: -2s; }
+.burbujas-fondo span:nth-child(2), .registro-burbujas span:nth-child(2) { --posicion: 13%; --tamano: 12px; --duracion: 17s; --retraso: -11s; }
+.burbujas-fondo span:nth-child(3), .registro-burbujas span:nth-child(3) { --posicion: 21%; --tamano: 30px; --duracion: 15s; --retraso: -7s; }
+.burbujas-fondo span:nth-child(4), .registro-burbujas span:nth-child(4) { --posicion: 30%; --tamano: 16px; --duracion: 19s; --retraso: -15s; }
+.burbujas-fondo span:nth-child(5), .registro-burbujas span:nth-child(5) { --posicion: 39%; --tamano: 25px; --duracion: 14s; --retraso: -4s; }
+.burbujas-fondo span:nth-child(6), .registro-burbujas span:nth-child(6) { --posicion: 48%; --tamano: 11px; --duracion: 18s; --retraso: -12s; }
+.burbujas-fondo span:nth-child(7), .registro-burbujas span:nth-child(7) { --posicion: 57%; --tamano: 34px; --duracion: 16s; --retraso: -8s; }
+.burbujas-fondo span:nth-child(8), .registro-burbujas span:nth-child(8) { --posicion: 66%; --tamano: 18px; --duracion: 13s; --retraso: -5s; }
+.burbujas-fondo span:nth-child(9), .registro-burbujas span:nth-child(9) { --posicion: 75%; --tamano: 26px; --duracion: 20s; --retraso: -17s; }
+.burbujas-fondo span:nth-child(10), .registro-burbujas span:nth-child(10) { --posicion: 84%; --tamano: 13px; --duracion: 15s; --retraso: -9s; }
+.burbujas-fondo span:nth-child(11), .registro-burbujas span:nth-child(11) { --posicion: 93%; --tamano: 21px; --duracion: 18s; --retraso: -13s; }
+
+
+body.pagina-ui:not(.registro-body) {
+    padding: 0;
+    background: #f7f9fb;
+    color: #1b3550;
+}
+
+body.pagina-ui:not(.registro-body)::before {
+    display: none;
+}
+
+.pagina-ui .contenedor {
+    width: min(92%, 1280px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 34px 0 64px;
+}
+
+.pagina-ui .volver {
+    margin-bottom: 12px;
+    padding: 9px 15px;
+    border: 1px solid #dce8ef;
+    border-radius: 7px;
+    background: #fff;
+    color: #31516b;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(27, 53, 80, .05);
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.pagina-ui .volver:hover,
+.pagina-ui .volver:focus-visible {
+    transform: translateY(-1px);
+    border-color: #1683c1;
+    color: #0867a0;
+}
+
+.pagina-ui .titulo-seccion {
+    margin: 30px 0 38px;
+    text-align: center;
+}
+
+.pagina-ui .titulo-seccion .etiqueta,
+.pagina-ui .etiqueta {
+    color: #1683c1;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+}
+
+.pagina-ui .titulo-seccion h1 {
+    margin: 0 0 12px;
+    color: #172b3d;
+    font-size: clamp(32px, 4vw, 46px);
+    letter-spacing: -.8px;
+    line-height: 1.15;
+}
+
+.pagina-ui .titulo-seccion > p:last-child {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #74808a;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pagina-ui .paquetes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.pagina-ui .paquete-card,
+.pagina-ui .galeria-destino-card,
+.pagina-ui .tarjeta,
+.pagina-ui .resena-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 53, 80, .07);
+}
+
+.pagina-ui .paquete-card,
+.pagina-ui .galeria-destino-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.pagina-ui .paquete-card:hover,
+.pagina-ui .galeria-destino-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(27, 53, 80, .14);
+}
+
+.pagina-ui .paquete-card {
+    padding: 0 18px 18px;
+    border-top: 0;
+}
+
+.pagina-ui .paquete-imagen {
+    width: calc(100% + 36px);
+    max-width: none;
+    height: 190px;
+    margin: 0 -18px 16px;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.pagina-ui .paquete-icono {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.pagina-ui .paquete-region {
+    margin-bottom: 6px;
+    color: #1683c1;
+    font-size: 9px;
+}
+
+.pagina-ui .paquete-card h2,
+.pagina-ui .galeria-destino-card h2 {
+    margin: 0 0 9px;
+    color: #1c2f40;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.pagina-ui .paquete-card > p:not(.paquete-region):not(.precio) {
+    min-height: 0;
+    color: #71808d;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.pagina-ui .incluye {
+    margin: 14px 0 8px;
+    color: #627586;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pagina-ui .incluye li::marker {
+    color: #1683c1;
+}
+
+.pagina-ui .precio {
+    color: #1473ae;
+    font-size: 22px;
+}
+
+.pagina-ui .precio span {
+    color: #73818d;
+}
+
+.pagina-ui .boton,
+.pagina-ui .boton-accion {
+    border-radius: 7px;
+    font-family: inherit;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.pagina-ui .boton-paquete,
+.pagina-ui .boton-enviar {
+    min-height: 42px;
+    margin-top: 16px;
+    padding: 11px 16px;
+    background: #147db2;
+    color: #fff;
+    font-size: 13px;
+}
+
+.pagina-ui .boton-paquete:hover,
+.pagina-ui .boton-enviar:hover {
+    transform: translateY(-2px);
+    background: #0867a0;
+    box-shadow: 0 5px 12px rgba(8, 103, 160, .2);
+}
+
+.pagina-ui .solicitud {
+    margin-top: 34px;
+    padding: 26px;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 53, 80, .07);
+}
+
+.pagina-ui .solicitud h2,
+.pagina-ui .formulario-resena h2,
+.pagina-ui .lista-resenas > h2 {
+    color: #1c2f40;
+}
+
+.pagina-ui .solicitud > p:not(.etiqueta) {
+    color: #71808d;
+}
+
+.pagina-ui label {
+    color: #334e63;
+    font-size: 13px;
+}
+
+.pagina-ui input,
+.pagina-ui textarea,
+.pagina-ui select {
+    border: 1px solid #d8e2e9;
+    border-radius: 7px;
+    background: #fff;
+    color: #1b3550;
+    font-size: 14px;
+}
+
+.pagina-ui input:focus,
+.pagina-ui textarea:focus,
+.pagina-ui select:focus {
+    border-color: #1683c1;
+    outline: 3px solid rgba(22, 131, 193, .14);
+}
+
+.pagina-ui .mensaje-exito,
+.pagina-ui .estado-resena {
+    line-height: 1.5;
+}
+
+.pagina-ui .oferta-card {
+    position: relative;
+    padding-top: 0;
+}
+
+.pagina-ui .oferta-etiqueta {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    left: 12px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #ffb638;
+    color: #533600;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.pagina-ui .oferta-precios {
+    display: grid;
+    gap: 9px;
+    margin-top: 14px;
+    color: #71808d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pagina-ui .oferta-precios strong {
+    color: #1473ae;
+}
+
+.pagina-ui .precio-anterior {
+    margin-left: 4px;
+    color: #89949d;
+    text-decoration: line-through;
+}
+
+.pagina-ui .oferta-precios .oferta-total {
+    display: grid;
+    gap: 2px;
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px solid #e8edf1;
+}
+
+.pagina-ui .oferta-precios .oferta-total strong {
+    font-size: 19px;
+}
+
+.pagina-ui .aviso-promocion {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid #dce8ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #627586;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-ui .galeria-destinos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.pagina-ui .galeria-destino-card {
+    padding: 0 16px 17px;
+    color: #1b3550;
+}
+
+.pagina-ui .galeria-destino-card img {
+    width: calc(100% + 32px);
+    max-width: none;
+    height: 190px;
+    margin: 0 -16px 15px;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.pagina-ui .galeria-destino-card .paquete-region {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.pagina-ui .galeria-destino-card p {
+    min-height: 40px;
+    margin: 0 0 14px;
+    color: #71808d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pagina-ui .enlace-galeria,
+.pagina-ui .volver-galeria {
+    color: #1473ae;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pagina-ui .galeria-detalle[hidden],
+.pagina-ui [hidden] {
+    display: none;
+}
+
+.pagina-ui .volver-galeria {
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.pagina-ui .galeria-fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.pagina-ui .galeria-fotos figure {
+    overflow: hidden;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 53, 80, .07);
+}
+
+.pagina-ui .galeria-fotos img {
+    width: 100%;
+    max-width: none;
+    height: 280px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.pagina-ui .portada-nosotros {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 26px;
+    padding: clamp(38px, 6vw, 70px);
+    border-radius: 16px;
+    background-image: linear-gradient(110deg, rgba(6, 48, 77, .88), rgba(8, 103, 145, .55)), url("https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1400");
+    box-shadow: 0 10px 24px rgba(27, 53, 80, .12);
+}
+
+.pagina-ui .portada-nosotros h1 {
+    color: #fff;
+    font-size: clamp(32px, 5vw, 52px);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+
+.pagina-ui .portada-nosotros p {
+    max-width: 650px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+}
+
+.pagina-ui .sello {
+    color: #b9e8f4;
+    font-size: 11px;
+}
+
+.pagina-ui .rejilla-informacion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.pagina-ui .tarjeta {
+    margin: 0 0 22px;
+    padding: 24px;
+    border-top: 3px solid #1683c1;
+    color: #627586;
+}
+
+.pagina-ui .tarjeta h2 {
+    margin: 0 0 12px;
+    color: #1c2f40;
+    font-size: 21px;
+}
+
+.pagina-ui .tarjeta h3 {
+    color: #31516b;
+}
+
+.pagina-ui .tarjeta p {
+    color: #627586;
+}
+
+.pagina-ui .tarjeta-color {
+    border-top-color: #1683c1;
+}
+
+.pagina-ui .tarjeta .icono-seccion {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1683c1, #075b8d);
+    color: #fff;
+    font-size: 24px;
+}
+
+.pagina-ui .experiencia-imagen {
+    width: 100%;
+    max-width: none;
+    height: 190px;
+    margin: -24px -24px 18px;
+    width: calc(100% + 48px);
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.pagina-ui .lista-check,
+.pagina-ui .lista-iconos {
+    color: #627586;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pagina-ui .lista-check li::before {
+    background: #1683c1;
+}
+
+.pagina-ui .lista-iconos li::before {
+    color: #1683c1;
+}
+
+.pagina-ui .nosotros > .tarjeta {
+    display: flex;
+    gap: 22px;
+}
+
+.pagina-ui .llamada-accion {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #147db2, #075b8d);
+    box-shadow: 0 8px 20px rgba(8, 103, 160, .16);
+}
+
+.pagina-ui .boton-accion {
+    color: #0867a0;
+}
+
+.pagina-ui .formulario-resena {
+    padding: 26px;
+}
+
+.pagina-ui .lista-resenas {
+    margin: 34px 0 0;
+}
+
+.pagina-ui .lista-resenas > h2 {
+    margin-bottom: 14px;
+    font-size: 23px;
+}
+
+.pagina-ui .sin-resenas {
+    border: 1px solid #e8edf1;
+    color: #71808d;
+}
+
+.pagina-ui .resena-card {
+    padding: 20px;
+    border-left: 3px solid #1683c1;
+}
+
+.pagina-ui .resena-encabezado h3 {
+    color: #1c2f40;
+}
+
+.pagina-ui .resena-tema {
+    color: #1473ae;
+}
+
+.pagina-ui .registro-pagina {
+    width: min(92%, 620px);
+}
+
+.pagina-ui.registro-body .formulario-registro {
+    padding: 26px;
+    border: 1px solid #e8edf1;
+    border-top: 3px solid #1683c1;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 12px 30px rgba(0, 32, 54, .2);
+}
+
+.pagina-ui.registro-body .formulario-registro label {
+    color: #334e63;
+}
+
+.pagina-ui.registro-body .formulario-registro input {
+    border-color: #d8e2e9;
+}
+
+.pagina-ui.registro-body .nota-registro {
+    color: #627586;
+}
+
+.pagina-ui.registro-body .boton-enviar {
+    width: 100%;
+}
+
+.viaje-reserva {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #d5e8f4;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #72ccf2 0, #e6f7ff 155px, #fff 156px);
+    box-shadow: 0 12px 32px rgba(13, 69, 108, .14);
+}
+
+.viaje-reserva::before {
+    position: absolute;
+    z-index: 0;
+    top: 18px;
+    right: 30px;
+    content: "✈";
+    color: rgba(8, 63, 117, .72);
+    font-size: clamp(44px, 8vw, 78px);
+    transform: rotate(-12deg);
+}
+
+.viaje-reserva > .etiqueta,
+.viaje-reserva > h2,
+.viaje-reserva > p,
+.viaje-reserva > .formulario-viaje {
+    position: relative;
+    z-index: 1;
+}
+
+.viaje-reserva > .etiqueta {
+    color: #075b8d;
+}
+
+.viaje-reserva > h2 {
+    color: #062b55;
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+.viaje-reserva > p:not(.etiqueta) {
+    color: #173c60;
+}
+
+.formulario-viaje {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #dce8f0;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(17, 61, 93, .09);
+}
+
+.formulario-viaje label {
+    display: block;
+    margin-top: 14px;
+    color: #173658;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.formulario-viaje input,
+.formulario-viaje select,
+.formulario-viaje textarea {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #c8d7e4;
+    border-radius: 7px;
+    background: #fff;
+    color: #173658;
+    font: inherit;
+    font-size: 14px;
+}
+
+.formulario-viaje input:focus,
+.formulario-viaje select:focus,
+.formulario-viaje textarea:focus {
+    border-color: #1683c1;
+    outline: 3px solid rgba(22, 131, 193, .14);
+}
+
+.formulario-viaje .campos-dobles {
+    gap: 12px 20px;
+}
+
+.formulario-viaje .campos-dobles > div {
+    min-width: 0;
+}
+
+.resumen-precio {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 9px;
+    background: #cce8ff;
+    color: #122f53;
+}
+
+.resumen-precio h3 {
+    margin-bottom: 6px;
+    color: #102c50;
+    font-size: 16px;
+}
+
+.resumen-precio p {
+    color: #173658;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.resumen-precio .precio-total {
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.resumen-precio .precio-total strong {
+    color: #075b8d;
+}
+
+.titulo-pago {
+    margin: 20px 0 0;
+    color: #173658;
+    font-size: 16px;
+}
+
+.aviso-demostracion {
+    margin: 5px 0 10px;
+    color: #52677b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.rutas-destino {
+    margin-top: 14px;
+    padding: 0;
+    border: 0;
+}
+
+.rutas-destino legend {
+    margin-bottom: 8px;
+    color: #173658;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ruta-opcion {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 7px 0 !important;
+    color: #173658;
+    font-weight: 500 !important;
+}
+
+.ruta-opcion input {
+    flex: 0 0 17px;
+    width: 17px;
+    min-height: 17px;
+    margin: 2px 0 0;
+    accent-color: #0867a0;
+}
+
+.ruta-opcion span {
+    line-height: 1.45;
+}
+
+.ruta-opcion strong {
+    color: #075b8d;
+}
+
+.viaje-reserva .boton-enviar,
+.viaje-reserva .boton-correo {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #147db2, #075b8d);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.viaje-reserva .boton-enviar:hover,
+.viaje-reserva .boton-correo:hover {
+    background: #064d7a;
+}
+
+.viaje-reserva .mensaje-exito {
+    margin-top: 14px;
+}
+
+.viaje-reserva [hidden] {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .pagina-ui .paquetes-grid,
+    .pagina-ui .galeria-destinos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina-ui .rejilla-informacion {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .pagina-ui .nosotros > .tarjeta {
+        display: block;
+    }
+
+    .pagina-ui .galeria-fotos img {
+        height: 220px;
+    }
+
+    .viaje-reserva {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    .pagina-ui .contenedor {
+        width: min(92%, 1280px);
+        padding: 22px 0 42px;
+    }
+
+    .pagina-ui .titulo-seccion {
+        margin: 24px 0 26px;
+    }
+
+    .pagina-ui .titulo-seccion > p:last-child {
+        font-size: 13px;
+    }
+
+    .pagina-ui .paquetes-grid,
+    .pagina-ui .galeria-destinos,
+    .pagina-ui .galeria-fotos,
+    .pagina-ui .campos-dobles {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .pagina-ui .paquete-card,
+    .pagina-ui .solicitud,
+    .pagina-ui .formulario-resena {
+        padding: 18px;
+    }
+
+    .pagina-ui .paquete-imagen {
+        width: calc(100% + 36px);
+        height: 185px;
+        margin-right: -18px;
+        margin-left: -18px;
+    }
+
+    .pagina-ui .experiencia-imagen {
+        width: calc(100% + 36px);
+        height: 180px;
+        margin: -18px -18px 16px;
+    }
+
+    .pagina-ui .galeria-destino-card img {
+        width: calc(100% + 32px);
+        height: 185px;
+    }
+
+    .pagina-ui .galeria-fotos img {
+        height: 210px;
+    }
+
+    .pagina-ui .registro-pagina .formulario-registro {
+        padding: 20px;
+    }
+
+    .formulario-viaje {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-ui .volver,
+    .pagina-ui .paquete-card,
+    .pagina-ui .galeria-destino-card,
+    .pagina-ui .boton {
+        transition: none;
+    }
+}
+
+body.destinos-body {
+    background: #f7f9fb;
+    color: #1b3550;
+}
+
+body.destinos-body::before {
+    display: none;
+}
+
+.destinos-pagina {
+    width: 100%;
+    max-width: 1280px;
+}
+
+.destinos-pagina .titulo-seccion {
+    margin: 36px 0 38px;
+    text-align: center;
+}
+
+.destinos-pagina .titulo-seccion .etiqueta {
+    margin-bottom: 10px;
+    color: #1683c1;
+}
+
+.destinos-pagina .titulo-seccion h1 {
+    margin: 0 0 12px;
+    color: #172b3d;
+    font-size: clamp(32px, 4vw, 46px);
+    letter-spacing: -.8px;
+}
+
+.destinos-pagina .titulo-seccion > p:last-child {
+    color: #74808a;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.destinos-pagina .destinos-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.destinos-grid .destino-card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #e8edf1;
+    border-top: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 53, 80, .07);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.destinos-grid .destino-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(27, 53, 80, .14);
+}
+
+.destino-card-foto {
+    position: relative;
+    overflow: hidden;
+    background: #e8f0f5;
+}
+
+.destino-card-foto img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 190px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.destino-card:hover .destino-card-foto img {
+    transform: scale(1.04);
+}
+
+.destino-card-insignia,
+.destino-card-rutas {
+    position: absolute;
+    top: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.destino-card-insignia {
+    left: 12px;
+    background: #ffb638;
+    color: #533600;
+}
+
+.destino-card-rutas {
+    right: 12px;
+    background: rgba(255, 255, 255, .95);
+    color: #31516b;
+}
+
+.destino-card-contenido {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.destino-card-contenido .paquete-region {
+    margin-bottom: 6px;
+    color: #1683c1;
+    font-size: 9px;
+}
+
+.destino-card-contenido h2 {
+    margin: 0;
+    color: #1c2f40;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.destino-card-descripcion {
+    min-height: 48px;
+    margin: 8px 0 13px;
+    color: #71808d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.destino-card-precio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 13px;
+    color: #73818d;
+    font-size: 11px;
+}
+
+.destino-card-precio strong {
+    color: #1473ae;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.destino-card-precio small {
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.destinos-grid .boton-destino {
+    display: flex;
+    min-height: 40px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid #dfe7ed;
+    border-radius: 7px;
+    background: #fbfcfd;
+    color: #263d50;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.destinos-grid .boton-destino:hover,
+.destinos-grid .boton-destino:focus-visible {
+    transform: none;
+    border-color: #1683c1;
+    background: #eef8ff;
+    color: #0867a0;
+}
+
+@media (max-width: 1100px) {
+    .destinos-pagina .destinos-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    .destinos-pagina .destinos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .destinos-pagina {
+        width: 100%;
+    }
+
+    .destinos-pagina .titulo-seccion {
+        margin: 28px 0 26px;
+    }
+
+    .destinos-pagina .titulo-seccion > p:last-child {
+        font-size: 13px;
+    }
+
+    .destinos-pagina .destinos-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .destino-card-foto img {
+        height: 190px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .destinos-grid .destino-card,
+    .destinos-grid .destino-card-foto img,
+    .destinos-grid .boton-destino {
+        transition: none;
+    }
+}
+
+.home-page {
+    min-width: 320px;
+    padding: 0;
+    background: #f3f7fb;
+    color: #1b3550;
+}
+
+.home-page::before,
+.home-page .burbujas-fondo {
+    display: none;
+}
+
+.home-page .hero-shell {
+    position: relative;
+    isolation: isolate;
+    min-height: 650px;
+    color: #fff;
+    background-color: #06477f;
+    background-image:
+        linear-gradient(180deg, rgba(4, 37, 76, .68) 0%, rgba(5, 58, 103, .23) 48%, rgba(5, 44, 80, .42) 100%),
+        url("imagenes/costa del golfo.jpg");
+    background-position: center, center 54%;
+    background-size: cover;
+}
+
+.home-page .barra-superior {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 30px;
+    width: min(1320px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 22px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.home-page .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-page .marca-icono {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    font-size: 23px;
+}
+
+.home-page .marca-texto {
+    display: grid;
+    gap: 3px;
+}
+
+.home-page .marca-texto strong {
+    font-size: 16px;
+    letter-spacing: .1px;
+}
+
+.home-page .marca-texto strong span {
+    font-weight: 400;
+}
+
+.home-page .marca-texto small {
+    color: rgba(255, 255, 255, .8);
+    font-size: 10px;
+}
+
+.home-page .menu {
+    position: static;
+    display: flex;
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 1.5vw, 23px);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.home-page .menu a {
+    position: relative;
+    padding: 10px 0;
+    color: rgba(255, 255, 255, .9);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.home-page .menu a:hover,
+.home-page .menu a:focus-visible,
+.home-page .menu a[aria-current="page"] {
+    color: #fff;
+}
+
+.home-page .menu a[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    content: "";
+}
+
+.home-page .cuenta {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.home-page .sesion {
+    padding: 10px 17px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+.home-page .sesion:hover {
+    background: #fff;
+    color: #07538b;
+}
+
+.home-page .perfil {
+    max-width: none;
+}
+
+.home-page .perfil-foto {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #26b0de, #006699);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 43, 77, .25);
+}
+
+.home-page .perfil-foto img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.home-page .panel-perfil {
+    position: absolute;
+    z-index: 6;
+    top: 82px;
+    right: max(32px, calc((100% - 1320px) / 2));
+    width: min(270px, calc(100vw - 32px));
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+    padding: 14px;
+    border: 1px solid #d5e8ed;
+    border-radius: 14px;
+    background: #fff;
+    color: #1b3550;
+    box-shadow: 0 12px 35px rgba(0, 43, 77, .24);
+}
+
+.home-page .panel-perfil h2 {
+    margin-bottom: 4px;
+    color: #073b72;
+    font-size: 16px;
+}
+
+.home-page .panel-perfil p {
+    margin: 4px 0 8px;
+    color: #496672;
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.home-page .opciones-avatar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 8px 0 10px;
+}
+
+.home-page .avatar-predeterminado {
+    display: grid;
+    min-height: 50px;
+    place-items: center;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: #f1f8fc;
+    cursor: pointer;
+}
+
+.home-page .avatar-predeterminado:hover,
+.home-page .avatar-predeterminado:focus-visible {
+    border-color: #1683c1;
+    background: #e6f7ff;
+}
+
+.home-page .avatar-predeterminado img {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.home-page #boton-cambiar-foto {
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: #0867a0;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.home-page #boton-cambiar-foto:hover,
+.home-page #boton-cambiar-foto:focus-visible {
+    background: #07538b;
+}
+
+.home-page #boton-cerrar-sesion {
+    display: block !important;
+    width: 100%;
+    min-height: 34px;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border: 1px solid #b42318;
+    border-radius: 8px;
+    background: #fff;
+    color: #b42318;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.home-page #boton-cerrar-sesion:hover,
+.home-page #boton-cerrar-sesion:focus-visible {
+    background: #b42318;
+    color: #fff;
+}
+
+.home-page .panel-perfil-error {
+    margin: 10px 0 0 !important;
+    color: #b42318 !important;
+    font-size: 11px !important;
+}
+
+.home-page .panel-perfil [hidden] {
+    display: none !important;
+}
+
+.home-page .hero-banner {
+    display: flex;
+    min-height: 525px;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    padding: 34px 24px 125px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+}
+
+.home-page .hero-contenido {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.home-page .hero-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 255, 255, .48);
+    border-radius: 999px;
+    background: rgba(5, 47, 88, .3);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.home-page .hero-etiqueta span {
+    color: #a7e8ff;
+}
+
+.home-page .hero-banner h1 {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #fff;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -1.5px;
+    text-shadow: 0 3px 18px rgba(0, 28, 57, .3);
+}
+
+.home-page .hero-copy {
+    max-width: 630px;
+    margin: 18px auto 0;
+    color: rgba(255, 255, 255, .94);
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.6;
+    text-shadow: 0 2px 9px rgba(0, 28, 57, .35);
+}
+
+.home-page .hero-acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.home-page .hero-acciones a {
+    display: inline-flex;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.home-page .hero-acciones a:hover {
+    transform: translateY(-2px);
+}
+
+.home-page .hero-acciones .accion-principal {
+    border-color: #1468ef;
+    background: #1468ef;
+    box-shadow: 0 8px 24px rgba(0, 41, 118, .25);
+}
+
+.home-page .hero-acciones .accion-principal:hover {
+    background: #0759dc;
+}
+
+.home-page .hero-acciones .accion-secundaria {
+    background: rgba(9, 54, 91, .2);
+}
+
+.home-page .hero-acciones .accion-secundaria:hover {
+    background: rgba(255, 255, 255, .17);
+}
+
+.home-page .contenido-inicio {
+    width: min(1180px, calc(100% - 48px));
+    max-width: none;
+    margin: 0 auto;
+}
+
+.home-page .buscador-viaje {
+    position: relative;
+    z-index: 3;
+    margin: -91px 0 0;
+    padding: 16px 20px 20px;
+    border: 1px solid rgba(16, 59, 96, .1);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(14, 53, 89, .22);
+}
+
+.home-page .buscador-tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    border-bottom: 1px solid #e8eef4;
+}
+
+.home-page .buscador-tabs a {
+    display: inline-flex;
+    min-height: 43px;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+    border-bottom: 2px solid transparent;
+    color: #5b6d7f;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.home-page .buscador-tabs a:hover,
+.home-page .buscador-tabs a.activo {
+    border-color: #1471ed;
+    color: #1264d8;
+}
+
+.home-page .formulario-buscador {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(155px, 1.25fr) minmax(90px, .7fr) minmax(100px, .8fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.home-page .campo-buscador {
+    min-width: 0;
+}
+
+.home-page .campo-buscador label {
+    margin: 0 0 7px;
+    color: #637487;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.home-page .campo-buscador select,
+.home-page .campo-buscador input {
+    height: 48px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #dce5ed;
+    border-radius: 9px;
+    background: #f9fbfd;
+    color: #263d54;
+    font-size: 13px;
+}
+
+.home-page .campo-buscador select:focus,
+.home-page .campo-buscador input:focus {
+    border-color: #2879e9;
+    outline: 3px solid rgba(40, 121, 233, .14);
+}
+
+.home-page .boton-buscar {
+    display: inline-flex;
+    height: 48px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 9px;
+    background: #1468ef;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.home-page .boton-buscar:hover {
+    transform: translateY(-1px);
+    background: #0759dc;
+}
+
+.home-page .beneficios-inicio {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 28px 8px 40px;
+    border-bottom: 1px solid #e1e9f0;
+}
+
+.home-page .beneficios-inicio > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-page .beneficios-inicio > div > span {
+    display: grid;
+    width: 37px;
+    height: 37px;
+    flex: none;
+    place-items: center;
+    border-radius: 11px;
+    background: #e8f2ff;
+    color: #1767c7;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.home-page .beneficios-inicio p {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+}
+
+.home-page .beneficios-inicio strong {
+    color: #28415b;
+    font-size: 12px;
+}
+
+.home-page .beneficios-inicio small {
+    color: #758596;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.home-page .destinos-destacados {
+    padding: 38px 0 58px;
+}
+
+.home-page .encabezado-destacados {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.home-page .sobrelinea {
+    margin: 0 0 7px;
+    color: #1471d4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.home-page .encabezado-destacados h2 {
+    margin: 0;
+    color: #173a5d;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -.5px;
+}
+
+.home-page .encabezado-destacados > a {
+    flex: none;
+    padding-bottom: 4px;
+    color: #1767c7;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-page .encabezado-destacados > a:hover {
+    color: #064a9e;
+}
+
+.home-page .tarjetas-destacadas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.home-page .destino-destacado {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #103c61;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(28, 57, 82, .12);
+}
+
+.home-page .destino-destacado::after {
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, rgba(4, 23, 42, .78));
+    content: "";
+}
+
+.home-page .destino-destacado img {
+    width: 100%;
+    max-width: none;
+    height: 190px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.home-page .destino-destacado:hover img {
+    transform: scale(1.05);
+}
+
+.home-page .destino-texto {
+    position: absolute;
+    z-index: 1;
+    right: 15px;
+    bottom: 15px;
+    left: 15px;
+    display: grid;
+    gap: 5px;
+}
+
+.home-page .destino-texto small {
+    color: rgba(255, 255, 255, .82);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.home-page .destino-texto strong {
+    font-size: 16px;
+}
+
+.home-page .pie-inicio {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 22px max(24px, calc((100% - 1180px) / 2));
+    border-radius: 0;
+    background: #0b3156;
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+}
+
+.home-page .pie-inicio p {
+    margin: 0;
+}
+
+.home-page .pie-inicio a {
+    color: #fff;
+    text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+    .home-page .barra-superior {
+        grid-template-columns: auto 1fr auto;
+        gap: 18px;
+        width: calc(100% - 40px);
+    }
+
+    .home-page .marca-texto small {
+        display: none;
+    }
+
+    .home-page .menu {
+        gap: 12px;
+    }
+
+    .home-page .menu a {
+        font-size: 12px;
+    }
+
+    .home-page .formulario-buscador {
+        grid-template-columns: minmax(190px, 1.7fr) minmax(145px, 1.2fr) minmax(85px, .7fr) minmax(95px, .8fr) auto;
+        gap: 9px;
+    }
+}
+
+@media (max-width: 850px) {
+    .home-page .barra-superior {
+        grid-template-columns: 1fr auto;
+        gap: 10px 20px;
+        padding: 16px 0 10px;
+    }
+
+    .home-page .menu {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 2px 0;
+    }
+
+    .home-page .cuenta {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .home-page .hero-banner {
+        min-height: 510px;
+        padding-bottom: 120px;
+    }
+
+    .home-page .formulario-buscador {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .boton-buscar {
+        grid-column: 1 / -1;
+    }
+
+    .home-page .beneficios-inicio,
+    .home-page .tarjetas-destacadas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .panel-perfil {
+        top: 108px;
+        right: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .home-page .hero-shell {
+        min-height: 620px;
+        background-position: center, 56% center;
+    }
+
+    .home-page .barra-superior {
+        width: calc(100% - 32px);
+    }
+
+    .home-page .marca-icono {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .home-page .marca-texto strong {
+        font-size: 14px;
+    }
+
+    .home-page .sesion {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .home-page .menu {
+        gap: 17px;
+    }
+
+    .home-page .menu a {
+        font-size: 11px;
+    }
+
+    .home-page .hero-banner {
+        min-height: 500px;
+        padding: 18px 20px 112px;
+    }
+
+    .home-page .hero-banner h1 {
+        font-size: clamp(39px, 11vw, 54px);
+        letter-spacing: -1px;
+    }
+
+    .home-page .hero-copy {
+        max-width: 360px;
+        font-size: 15px;
+    }
+
+    .home-page .contenido-inicio {
+        width: calc(100% - 28px);
+    }
+
+    .home-page .buscador-viaje {
+        margin-top: -84px;
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .home-page .buscador-tabs a {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .home-page .formulario-buscador {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 9px;
+    }
+
+    .home-page .campo-destino,
+    .home-page .boton-buscar {
+        grid-column: 1 / -1;
+    }
+
+    .home-page .beneficios-inicio {
+        gap: 17px 10px;
+        padding: 24px 2px 30px;
+    }
+
+    .home-page .beneficios-inicio > div {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .home-page .beneficios-inicio > div > span {
+        width: 31px;
+        height: 31px;
+        font-size: 16px;
+    }
+
+    .home-page .beneficios-inicio strong {
+        font-size: 11px;
+    }
+
+    .home-page .beneficios-inicio small {
+        font-size: 9px;
+    }
+
+    .home-page .destinos-destacados {
+        padding: 30px 0 38px;
+    }
+
+    .home-page .encabezado-destacados {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .home-page .tarjetas-destacadas {
+        gap: 12px;
+    }
+
+    .home-page .destino-destacado img {
+        height: 150px;
+    }
+
+    .home-page .destino-texto {
+        right: 10px;
+        bottom: 11px;
+        left: 10px;
+    }
+
+    .home-page .destino-texto strong {
+        font-size: 13px;
+    }
+
+    .home-page .pie-inicio {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+.home-page .destinos-destacados {
+    padding-top: 42px;
+}
+
+.home-page .encabezado-destacados {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.home-page .encabezado-destacados .sobrelinea {
+    margin-bottom: 0;
+}
+
+.home-page .encabezado-destacados h2 {
+    color: #172b3d;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -.8px;
+}
+
+.home-page .encabezado-destacados h2 span {
+    color: #1683c1;
+}
+
+.home-page .descripcion-destacados {
+    margin: 0;
+    color: #74808a;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.home-page .encabezado-destacados > a {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+}
+
+.home-page .tarjetas-destacadas {
+    align-items: stretch;
+    gap: 20px;
+}
+
+.home-page .destino-tarjeta {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(27, 53, 80, .07);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.home-page .destino-tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(27, 53, 80, .14);
+}
+
+.home-page .destino-foto {
+    position: relative;
+    overflow: hidden;
+}
+
+.home-page .destino-foto img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 190px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.home-page .destino-tarjeta:hover .destino-foto img {
+    transform: scale(1.04);
+}
+
+.home-page .destino-insignia,
+.home-page .destino-rutas {
+    position: absolute;
+    top: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.home-page .destino-insignia {
+    left: 12px;
+    background: #ffb638;
+    color: #533600;
+}
+
+.home-page .destino-rutas {
+    right: 12px;
+    background: rgba(255, 255, 255, .95);
+    color: #31516b;
+}
+
+.home-page .destino-detalles {
+    display: flex;
+    min-height: 207px;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.home-page .destino-region {
+    margin: 0 0 6px;
+    color: #1683c1;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.home-page .destino-detalles h3 {
+    margin: 0;
+    color: #1c2f40;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.home-page .destino-descripcion {
+    min-height: 42px;
+    margin: 8px 0 13px;
+    color: #71808d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.home-page .destino-precio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 13px;
+    color: #73818d;
+    font-size: 11px;
+}
+
+.home-page .destino-precio strong {
+    color: #1473ae;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.home-page .destino-precio small {
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.home-page .destino-explorar {
+    display: flex;
+    min-height: 39px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #dfe7ed;
+    border-radius: 7px;
+    background: #fbfcfd;
+    color: #263d50;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.home-page .destino-explorar:hover {
+    border-color: #1683c1;
+    background: #eef8ff;
+    color: #0867a0;
+}
+
+@media (max-width: 520px) {
+    .home-page .destinos-destacados {
+        padding-top: 30px;
+    }
+
+    .home-page .encabezado-destacados {
+        margin-bottom: 20px;
+    }
+
+    .home-page .encabezado-destacados > a {
+        position: static;
+        margin-top: 3px;
+    }
+
+    .home-page .descripcion-destacados {
+        max-width: 340px;
+        font-size: 13px;
+    }
+
+    .home-page .tarjetas-destacadas {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .home-page .destino-tarjeta {
+        display: grid;
+        grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr);
+    }
+
+    .home-page .destino-foto {
+        min-height: 100%;
+    }
+
+    .home-page .destino-foto img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        min-height: 210px;
+    }
+
+    .home-page .destino-rutas {
+        top: auto;
+        right: 7px;
+        bottom: 8px;
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .home-page .destino-insignia {
+        top: 8px;
+        left: 7px;
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .home-page .destino-detalles {
+        min-height: 210px;
+        padding: 12px;
+    }
+
+    .home-page .destino-detalles h3 {
+        font-size: 15px;
+    }
+
+    .home-page .destino-descripcion {
+        min-height: auto;
+        margin: 6px 0 10px;
+        font-size: 11px;
+    }
+
+    .home-page .destino-precio {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 9px;
+    }
+}
+
+.home-page .destinos-destacados {
+    padding: 38px 0 58px;
+}
+
+.home-page .encabezado-destacados {
+    display: flex;
+    grid-template-columns: none;
+    justify-items: normal;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.home-page .encabezado-destacados .sobrelinea {
+    margin: 0 0 7px;
+}
+
+.home-page .encabezado-destacados h2 {
+    color: #173a5d;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -.5px;
+}
+
+.home-page .encabezado-destacados > a {
+    position: static;
+    padding-bottom: 4px;
+}
+
+.home-page .tarjetas-destacadas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+@media (max-width: 850px) {
+    .home-page .tarjetas-destacadas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .home-page .tarjetas-destacadas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+.seccion-pagina { scroll-margin-top: 24px; }
+.seccion-pagina[hidden],
+.home-main[hidden],
+.pie-inicio[hidden] {
+    display: none !important;
+}
+
+#sobre-nosotros .portada-nosotros {
+    display: flex;
+    min-height: 270px;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(30px, 6vw, 68px);
+    background-position: center, center 48%;
+}
+
+#sobre-nosotros .nosotros > .tarjeta {
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid #dfeaf2;
+    border-left: 4px solid #1683c1;
+    background: linear-gradient(135deg, #fff, #f4faff);
+}
+
+#sobre-nosotros .nosotros > .tarjeta > .icono-seccion {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border-radius: 16px;
+}
+
+#sobre-nosotros .nosotros > .tarjeta > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+#sobre-nosotros .nosotros > .tarjeta p {
+    max-width: 72ch;
+    line-height: 1.7;
+}
+
+#sobre-nosotros .rejilla-informacion {
+    gap: 18px;
+}
+
+#sobre-nosotros .rejilla-informacion > .tarjeta {
+    height: 100%;
+    margin: 0;
+    border: 1px solid #dfeaf2;
+    border-top: 3px solid #1683c1;
+    background: linear-gradient(155deg, #fff, #f7fbff);
+}
+
+#sobre-nosotros .llamada-accion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 26px;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 16px;
+    background: linear-gradient(120deg, #0b4777, #1385aa);
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(8, 76, 120, .18);
+}
+
+#sobre-nosotros .llamada-accion h2 {
+    grid-column: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 23px;
+}
+
+#sobre-nosotros .llamada-accion p {
+    grid-column: 1;
+    margin: 0;
+    color: rgba(255, 255, 255, .86);
+}
+
+#sobre-nosotros .boton-accion {
+    display: inline-flex;
+    min-height: 44px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-content: center;
+    align-items: center;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: #fff;
+    color: #075b8d;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#sobre-nosotros .boton-accion:hover,
+#sobre-nosotros .boton-accion:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 25, 50, .2);
+}
+
+#galeria .galeria-destinos {
+    align-items: stretch;
+    gap: 20px;
+}
+
+#galeria .galeria-destino-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 0 18px 18px;
+    border: 1px solid #e0eaf2;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #fff, #fbfdff);
+    box-shadow: 0 5px 16px rgba(20, 55, 85, .08);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+#galeria .galeria-destino-card:hover,
+#galeria .galeria-destino-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #b6d9ee;
+    box-shadow: 0 14px 28px rgba(20, 75, 110, .14);
+}
+
+#galeria .galeria-destino-card img {
+    width: calc(100% + 36px);
+    height: 205px;
+    margin: 0 -18px 16px;
+    border-radius: 14px 14px 0 0;
+    object-fit: cover;
+}
+
+#galeria .galeria-destino-card .paquete-region {
+    margin-bottom: 7px;
+    color: #1376ad;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#galeria .galeria-destino-card h2 {
+    margin: 0 0 7px;
+    color: #173653;
+    font-size: 18px;
+}
+
+#galeria .galeria-destino-card p {
+    min-height: 40px;
+    margin: 0 0 16px;
+    color: #657789;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+#galeria .galeria-destino-card .enlace-galeria {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    margin-top: auto;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #eaf5ff;
+    color: #0867a0;
+    font-size: 12px;
+    transition: background .2s ease, color .2s ease;
+}
+
+#galeria .galeria-destino-card:hover .enlace-galeria,
+#galeria .galeria-destino-card:focus-visible .enlace-galeria {
+    background: #147db2;
+    color: #fff;
+}
+
+#galeria .galeria-detalle:not([hidden]) {
+    padding: 22px;
+    border: 1px solid #e0eaf2;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(20, 55, 85, .08);
+}
+
+#galeria .galeria-fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#galeria .galeria-fotos figure {
+    overflow: hidden;
+    border: 1px solid #e0eaf2;
+    border-radius: 12px;
+    background: #f3f8fc;
+    box-shadow: 0 5px 16px rgba(20, 55, 85, .08);
+}
+
+#galeria .galeria-fotos img {
+    height: 280px;
+    transition: transform .35s ease;
+}
+
+#galeria .galeria-fotos figure:hover img {
+    transform: scale(1.03);
+}
+
+#resenas .formulario-resena {
+    padding: clamp(20px, 3.5vw, 32px);
+    border: 1px solid #e0eaf2;
+    border-top: 4px solid #1683c1;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20, 55, 85, .08);
+}
+
+#resenas .formulario-resena h2,
+#resenas .lista-resenas > h2 {
+    color: #173653;
+}
+
+#resenas .calificacion-resena {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border: 1px solid #e4edf4;
+    border-radius: 11px;
+    background: #f7fbff;
+}
+
+#resenas .calificacion-resena legend {
+    padding: 0 4px;
+    color: #334e63;
+    font-size: 13px;
+}
+
+#resenas .estrellas-opciones {
+    gap: 2px;
+    margin-top: 3px;
+}
+
+#resenas .estrellas-opciones label {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    padding: 0;
+    border-radius: 9px;
+    color: #b8c7d4;
+    font-size: 32px;
+    transition: color .15s ease, background .15s ease;
+}
+
+#resenas .estrellas-opciones label:hover,
+#resenas .estrellas-opciones label:hover ~ label,
+#resenas .estrellas-opciones input:checked ~ label {
+    background: #fff5d8;
+    color: #e9a900;
+}
+
+#resenas .sin-resenas {
+    padding: 20px;
+    border: 1px dashed #c8d9e7;
+    border-radius: 12px;
+    background: #f7fbff;
+    line-height: 1.6;
+}
+
+#resenas .resena-card {
+    padding: 22px;
+    border: 1px solid #e0eaf2;
+    border-left: 4px solid #1683c1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(20, 55, 85, .07);
+}
+
+@media (max-width: 700px) {
+    #sobre-nosotros .nosotros > .tarjeta {
+        display: block;
+        padding: 22px;
+    }
+
+    #sobre-nosotros .nosotros > .tarjeta > .icono-seccion {
+        margin-bottom: 16px;
+    }
+
+    #sobre-nosotros .llamada-accion {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 22px;
+    }
+
+    #sobre-nosotros .llamada-accion h2,
+    #sobre-nosotros .llamada-accion p,
+    #sobre-nosotros .boton-accion {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #sobre-nosotros .boton-accion {
+        justify-self: start;
+        margin-top: 6px;
+    }
+}
+
+@media (max-width: 560px) {
+    #galeria .galeria-fotos {
+        grid-template-columns: 1fr;
+    }
+
+    #galeria .galeria-detalle:not([hidden]) {
+        padding: 14px;
+    }
+}
+
+.pagina-movil .barra-superior > .menu {
+    display: none !important;
+}
+
+.pagina-movil .menu-movil {
+    position: fixed !important;
+    z-index: 1000;
+    right: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 50%;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    width: calc(100% - 24px);
+    max-width: 520px;
+    overflow: visible;
+    margin: 0;
+    padding: 9px 10px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 32px;
+    background: rgba(7, 59, 114, .94);
+    box-shadow: 0 8px 28px rgba(4, 25, 48, .3);
+    backdrop-filter: blur(12px);
+}
+
+.pagina-movil .menu-movil a {
+    display: flex;
+    min-width: 0;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 3px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: clamp(8px, 2.5vw, 11px);
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+}
+
+</style>
+</html>
